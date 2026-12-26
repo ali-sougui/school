@@ -6,6 +6,9 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ## [Non publié]
 
 ### Ajouté
+- **US4 Élèves** : inscription avec matricule automatique, fiche de l'élève, correction de l'identité,
+  réinscription l'année suivante, changement de classe, liste par classe, recherche instantanée (htmx)
+  sans tenir compte des accents ni des majuscules.
 - **US3 Frais par classe** : frais d'inscription et de scolarité par classe, total dû, saisie « 100 000 » acceptée.
 - **US2 Années scolaires et classes** : création des années, choix de l'année en cours, création des classes.
   Menu commun à toutes les pages.

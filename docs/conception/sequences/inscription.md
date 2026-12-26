@@ -18,10 +18,30 @@ sequenceDiagram
     else élève déjà inscrit cette année (R10)
         S-->>C: erreur « déjà inscrit pour cette année »
     else OK
-        S->>R: prochain matricule de l'établissement (R9)
-        S->>DB: INSERT eleve (si nouvel élève) + INSERT inscription
-        Note over S,DB: une seule transaction
+        S->>DB: compteur MATRICULE +1 (ligne verrouillée), matricule AAAA-NNNN (R9)
+        S->>DB: INSERT eleve + INSERT inscription
+        Note over S,DB: une seule transaction : en cas d'erreur, le numéro n'est pas consommé
         S-->>C: inscription créée
         C-->>A: fiche de l'élève (solde = total dû)
+    end
+```
+
+## Réinscription d'un élève connu (CA4.3)
+
+```mermaid
+sequenceDiagram
+    actor A as Administrateur
+    participant C as EleveController
+    participant S as InscriptionService
+    participant DB as PostgreSQL
+
+    A->>C: POST /eleves/{id}/inscriptions (classe de l'année en cours)
+    C->>S: reinscrire(etablissementId, eleveId, classeId)
+    S->>DB: élève de CET établissement ? classe de l'année en cours ?
+    alt déjà inscrit cette année (R10)
+        S-->>C: erreur « déjà inscrit(e) pour l'année … »
+    else OK
+        S->>DB: INSERT inscription (même élève, même matricule)
+        C-->>A: fiche de l'élève, nouvelle ligne de scolarité
     end
 ```

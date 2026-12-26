@@ -23,10 +23,16 @@
 | US3 | R8 … et le solde suit | `CalculSolde` | `US7_modifierLesFraisChangeLeSolde` | ⏳ (US7) |
 | US3 | CA3.1 écran des frais, total dû | `FraisClasseController`, `detail.html` | `US3_lAdministrateurFixeLesFraisDUneClasse`, `US3_uneClasseSansFraisEstSignalee`, `US3_leTotalDuEstInscriptionPlusScolarite` | ✅ |
 | US3 | R1 isolation des frais | FK composite, `ClasseService.trouver` | `US1_unAdminDeBNePeutPasToucherAuxFraisDeA` | ✅ |
-| US4 | R9 matricule unique et automatique | `InscriptionService` | `US4_chaqueNouvelEleveRecoitUnMatriculeUnique` | ⏳ |
-| US4 | R10 une inscription par année | `Inscription`, migration | `US4_unEleveNePeutPasEtreInscritDeuxFoisLaMemeAnnee` | ⏳ |
-| US4 | CA4.3 réinscription | `InscriptionService` | `US4_unEleveConnuSeReinscritSansRessaisie` | ⏳ |
-| US4 | CA4.6 recherche dans l'établissement | `EleveRepository` | `US4_laRechercheIgnoreAccentsEtMajuscules` | ⏳ |
+| US4 | R9 matricule unique et automatique, sans trou | `Compteurs`, `InscriptionService` | `US4_chaqueNouvelEleveRecoitUnMatriculeUnique` | ✅ |
+| US4 | R10 une inscription par année | `InscriptionService`, `UNIQUE (eleve_id, annee_id)` | `US4_unEleveNePeutPasEtreInscritDeuxFoisLaMemeAnnee` | ✅ |
+| US4 | CA4.3 réinscription | `InscriptionService.reinscrire` | `US4_unEleveConnuSeReinscritSansRessaisie` | ✅ |
+| US4 | CA4.6 recherche dans l'établissement | `InscriptionService.rechercher`, `TexteRecherche` | `US4_laRechercheIgnoreAccentsEtMajuscules`, `US4_laRechercheTrouveParNomPrenomOuMatriculeSansAccents` | ✅ |
+| US4 | CA4.1 inscription depuis l'écran | `EleveController` | `US4_lAdministrateurInscritUnNouvelEleveDepuisLEcran`, `US4_uneSaisieIncompleteReafficheLeFormulaireAvecLesValeurs` | ✅ |
+| US4 | CA4.2 / D6 champs obligatoires | `Eleve` | `US4_nomPrenomEtSexeSontObligatoires`, `US4_lesChampsFacultatifsVidesSontIgnores`, `US4_laDateDeNaissanceDoitEtreDansLePasse`, `US4_unTelephoneAvecDesLettresEstRefuse` | ✅ |
+| US4 | inscription dans l'année en cours seulement | `InscriptionService` | `US4_onNInscritQueDansUneClasseDeLAnneeEnCours` | ✅ |
+| US4 | changement de classe, correction d'identité | `InscriptionService` | `US4_onPeutCorrigerLaClasseDansLaMemeAnnee`, `US4_lIdentiteDUnElevePeutEtreCorrigee` | ✅ |
+| US4 | CA4.5 liste alphabétique | `InscriptionRepository.elevesDeLaClasse` | `US4_laListeDUneClasseEstAlphabetique` | ✅ |
+| US4 | R1 isolation élèves | repositories, FK composites | `US1_unAdminDeBNeVoitNiNeModifieLesElevesDeA` | ✅ |
 | US5 | R11 montant > 0 | `Paiement` | `US5_unPaiementDoitAvoirUnMontantPositif` | ⏳ |
 | US5 | R12 champs selon le mode | `Paiement` | `US5_unPaiementMobileMoneyExigeOperateurEtReference` | ⏳ |
 | US5 | R13 pas de date future | `PaiementService` | `US5_unPaiementNePeutPasEtreDateDansLeFutur` | ⏳ |

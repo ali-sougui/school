@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/mise-en-page :: head(${eleve.nomComplet()})}"></head>
+<body>
+<header th:replace="~{fragments/mise-en-page :: entete}"></header>
+<main class="contenu">
+	<p><a th:href="@{/eleves}">← Élèves</a></p>
+	<h1><span th:text="${eleve.nom}">ABAKAR</span> <span th:text="${eleve.prenom}">Fatimé</span>
+		<small class="aide" th:text="'Matricule ' + ${eleve.matricule}">Matricule 2026-0001</small></h1>
+	<div th:replace="~{fragments/mise-en-page :: messages}"></div>
+
+	<section class="bloc">
+		<h2>Identité</h2>
+		<dl class="identite">
+			<dt>Sexe</dt><dd th:text="${eleve.sexe.libelle}">Fille</dd>
+			<dt>Date de naissance</dt>
+			<dd th:text="${eleve.dateNaissance} ? ${#temporals.format(eleve.dateNaissance, 'dd/MM/yyyy')} : '—'">—</dd>
+			<dt>Parent / tuteur</dt><dd th:text="${eleve.nomTuteur} ?: '—'">—</dd>
+			<dt>Téléphone</dt><dd th:text="${eleve.telephoneTuteur} ?: '—'">—</dd>
+		</dl>
+		<a class="bouton-secondaire" th:href="@{/eleves/{id}/modifier(id=${eleve.id})}">Modifier la fiche</a>
+	</section>
+
+	<section class="bloc">
+		<h2>Scolarité</h2>
+		<table class="tableau" th:unless="${#lists.isEmpty(inscriptions)}">
+			<thead><tr><th>Année</th><th>Classe</th><th>Inscrit(e) le</th><th></th></tr></thead>
+			<tbody>
+			<tr th:each="i : ${inscriptions}">
+				<td><span th:text="${i.annee}">2026-2027</span>
+					<span class="etiquette etiquette-ok" th:if="${i.anneeEnCours}">En cours</span></td>
+				<td th:text="${i.classe}">CM2 A</td>
+				<td th:text="${#temporals.format(i.dateInscription, 'dd/MM/yyyy')}">01/10/2026</td>
+				<td>
+					<details th:if="${i.anneeEnCours}">
+						<summary>Changer de classe</summary>
+						<form th:action="@{/inscriptions/{id}/classe(id=${i.inscriptionId})}" method="post" class="en-ligne">
+							<select name="classeId" aria-label="Nouvelle classe" required>
+								<option value="">— Choisir —</option>
+								<option th:each="c : ${classesAnneeEnCours}" th:unless="${c.id == i.classeId}"
+										th:value="${c.id}" th:text="${c.nom}">CM2 B</option>
+							</select>
+							<button type="submit" class="bouton-secondaire">Valider</button>
+						</form>
+					</details>
+				</td>
+			</tr>
+			</tbody>
+		</table>
+
+		<form th:if="${annee != null and !inscritCetteAnnee}" th:action="@{/eleves/{id}/inscriptions(id=${eleve.id})}"
+			  method="post" class="formulaire">
+			<h3>Réinscrire pour <span th:text="${annee.libelle}">2026-2027</span></h3>
+			<label for="classeId">Classe</label>
+			<select id="classeId" name="classeId" required>
+				<option value="">— Choisir —</option>
+				<option th:each="c : ${classesAnneeEnCours}" th:value="${c.id}" th:text="${c.nom}">CM2 A</option>
+			</select>
+			<button type="submit">Réinscrire</button>
+		</form>
+	</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/mise-en-page :: head(${modification} ? 'Modifier un élève' : 'Inscrire un élève')}"></head>
+<body>
+<header th:replace="~{fragments/mise-en-page :: entete}"></header>
+<main class="contenu">
+	<p><a th:href="${modification} ? @{/eleves/{id}(id=${eleveId})} : @{/eleves}">← Retour</a></p>
+	<h1 th:text="${modification} ? 'Modifier la fiche (matricule ' + ${matricule} + ')' : 'Inscrire un nouvel élève'">Inscrire</h1>
+	<div th:replace="~{fragments/mise-en-page :: messages}"></div>
+
+	<p th:if="${!modification and annee == null}" class="alerte alerte-info">
+		Aucune année scolaire en cours : <a th:href="@{/annees}">créez ou choisissez l'année</a> avant d'inscrire.
+	</p>
+
+	<form th:object="${eleve}" method="post" class="formulaire bloc"
+		  th:action="${modification} ? @{/eleves/{id}/modifier(id=${eleveId})} : @{/eleves}">
+		<label for="nom">Nom *</label>
+		<input id="nom" th:field="*{nom}" maxlength="100" required>
+
+		<label for="prenom">Prénom *</label>
+		<input id="prenom" th:field="*{prenom}" maxlength="100" required>
+
+		<fieldset class="choix">
+			<legend>Sexe *</legend>
+			<label><input type="radio" th:field="*{sexe}" value="F" required> Fille</label>
+			<label><input type="radio" th:field="*{sexe}" value="M"> Garçon</label>
+		</fieldset>
+
+		<label for="dateNaissance">Date de naissance</label>
+		<input id="dateNaissance" type="date" th:field="*{dateNaissance}">
+
+		<label for="nomTuteur">Nom du parent ou tuteur</label>
+		<input id="nomTuteur" th:field="*{nomTuteur}" maxlength="200">
+
+		<label for="telephoneTuteur">Téléphone du parent ou tuteur</label>
+		<input id="telephoneTuteur" type="tel" th:field="*{telephoneTuteur}" maxlength="30" placeholder="66 12 34 56">
+
+		<th:block th:unless="${modification}">
+			<label for="classeId">Classe (<span th:text="${annee != null} ? ${annee.libelle} : ''">2026-2027</span>) *</label>
+			<select id="classeId" th:field="*{classeId}" required>
+				<option value="">— Choisir —</option>
+				<option th:each="c : ${classes}" th:value="${c.id}" th:text="${c.nom}">CM2 A</option>
+			</select>
+		</th:block>
+
+		<button type="submit" th:text="${modification} ? 'Enregistrer' : 'Inscrire'">Inscrire</button>
+	</form>
+</main>
+</body>
+</html>

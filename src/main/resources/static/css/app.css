@@ -106,3 +106,27 @@ button {
 }
 .frais-en-ligne { display: flex; gap: .4rem; align-items: center; }
 .frais-en-ligne input { width: 8rem; margin: 0; padding: .3rem; }
+
+/* --- Élèves --- */
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.bouton, a.bouton {
+	display: inline-block;
+	padding: .6rem 1rem;
+	color: #fff;
+	background: var(--couleur-principale);
+	border-radius: 4px;
+	text-decoration: none;
+}
+.bouton-clair, a.bouton-clair { color: var(--couleur-principale); background: #fff; border: 1px solid var(--couleur-principale); }
+a.bouton-secondaire { display: inline-block; padding: .3rem .7rem; border-radius: 4px; text-decoration: none; border: 1px solid var(--couleur-principale); }
+.aide { color: #5b6670; font-size: .9rem; font-weight: 400; }
+.liste-classes { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; padding: 0; list-style: none; }
+.liste-classes a.actif { font-weight: 700; }
+.choix { margin-top: 1rem; border: 0; padding: 0; }
+.choix legend { font-weight: 600; }
+.choix label { display: inline-block; margin: .3rem 1rem 0 0; font-weight: 400; }
+.choix input { width: auto; }
+.identite { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1rem; }
+.identite dt { font-weight: 600; }
+.identite dd { margin: 0; }
+input[type="search"] { max-width: 28rem; }
