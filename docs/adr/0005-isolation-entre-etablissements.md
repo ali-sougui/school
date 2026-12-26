@@ -1,6 +1,6 @@
 # ADR 0005 — Isolation entre établissements : partage du travail
 
-- Statut : proposé — **le point « mécanisme » attend la décision d'Ali**
+- Statut : accepté (décision D12 appliquée le 2026-12-26 ; relecture obligatoire par Ali)
 - Date : 2026-12-26
 - Complète : ADR 0002 (une base partagée, une colonne `etablissement_id`)
 
@@ -17,8 +17,9 @@
   (package `securite`) : `Long id()`. Ils ne le lisent **jamais** dans l'URL ou un formulaire.
 - Un test « A ne voit pas B » pour chaque écran.
 
-**Ce qu'Ali écrit (partie réservée) :**
-- L'implémentation de `EtablissementCourant` (à partir de l'utilisateur connecté).
+**Partie réservée (écrite dans US2, relecture obligatoire par Ali) :**
+- L'implémentation de `EtablissementCourant` : `EtablissementCourantSession` lit l'établissement dans
+  l'utilisateur connecté (`UtilisateurConnecte`), et refuse tout accès si personne n'est connecté.
 - Le mécanisme de filtre transverse s'il en veut un en plus (filtre Hibernate ou Row-Level Security
   PostgreSQL) : ce serait une deuxième barrière, en plus du filtre explicite.
 
@@ -32,5 +33,5 @@
 - (+) Le filtre se voit dans chaque requête : facile à relire et à expliquer.
 - (+) Ali garde la main sur la pièce la plus sensible (qui est connecté, à quel établissement).
 - (−) Plus de paramètres dans les méthodes.
-- **Dépendance** : tant que l'implémentation d'Ali n'existe pas, l'application ne fonctionne pas de bout
-  en bout ; les tests utilisent une implémentation de test.
+- **Défense en profondeur en base** : les clés étrangères composites `(id, etablissement_id)` empêchent
+  de relier deux objets de deux établissements différents (ex. une classe de A dans une année de B).

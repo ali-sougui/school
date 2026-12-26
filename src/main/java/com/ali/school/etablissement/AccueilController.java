@@ -1,7 +1,7 @@
 package com.ali.school.etablissement;
 
-import com.ali.school.securite.UtilisateurConnecte;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import com.ali.school.anneescolaire.AnneeScolaireService;
+import com.ali.school.securite.EtablissementCourant;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,9 +10,18 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Controller
 class AccueilController {
 
+	private final AnneeScolaireService annees;
+
+	private final EtablissementCourant etablissement;
+
+	AccueilController(AnneeScolaireService annees, EtablissementCourant etablissement) {
+		this.annees = annees;
+		this.etablissement = etablissement;
+	}
+
 	@GetMapping("/")
-	String accueil(@AuthenticationPrincipal UtilisateurConnecte utilisateur, Model model) {
-		model.addAttribute("utilisateur", utilisateur);
+	String accueil(Model model) {
+		model.addAttribute("anneeEnCours", annees.anneeEnCours(etablissement.id()).orElse(null));
 		return "etablissement/accueil";
 	}
 

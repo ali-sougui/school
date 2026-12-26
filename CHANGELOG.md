@@ -6,6 +6,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ## [Non publié]
 
 ### Ajouté
+- **US2 Années scolaires et classes** : création des années, choix de l'année en cours, création des classes.
+  Menu commun à toutes les pages.
 - **US1 Connexion** : page de connexion, accueil de l'établissement, déconnexion. Un message unique
   en cas d'erreur, comptes désactivables, mots de passe hachés (BCrypt).
 - Scripts `scripts/creer-etablissement.sql` et `scripts/creer-administrateur.sql`.

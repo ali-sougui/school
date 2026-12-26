@@ -1,6 +1,6 @@
 # Cas d'utilisation — v1
 
-> Statut : **proposition, à valider par Ali** (issue de décision liée dans `tracabilite.md`).
+> Statut : **appliqué** (propositions D1–D12 appliquées le 26/12/2026, voir `modele-domaine.md`).
 
 ## Acteurs
 

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/mise-en-page :: head('Classes ' + ${annee.libelle})}"></head>
+<body>
+<header th:replace="~{fragments/mise-en-page :: entete}"></header>
+<main class="contenu">
+	<p><a th:href="@{/annees}">← Années scolaires</a></p>
+	<h1>Année <span th:text="${annee.libelle}">2026-2027</span>
+		<span class="etiquette etiquette-ok" th:if="${annee.enCours}">En cours</span></h1>
+	<div th:replace="~{fragments/mise-en-page :: messages}"></div>
+
+	<h2>Classes</h2>
+	<table class="tableau" th:unless="${#lists.isEmpty(classes)}">
+		<thead>
+		<tr><th>Classe</th></tr>
+		</thead>
+		<tbody>
+		<tr th:each="classe : ${classes}">
+			<td th:text="${classe.nom}">CM2 A</td>
+		</tr>
+		</tbody>
+	</table>
+	<p th:if="${#lists.isEmpty(classes)}">Aucune classe pour cette année.</p>
+
+	<section class="bloc">
+		<h2>Nouvelle classe</h2>
+		<form th:action="@{/annees/{id}/classes(id=${annee.id})}" method="post" class="formulaire">
+			<label for="nom">Nom de la classe</label>
+			<input id="nom" name="nom" placeholder="CM2 A" maxlength="50" required>
+			<button type="submit">Créer la classe</button>
+		</form>
+	</section>
+</main>
+</body>
+</html>

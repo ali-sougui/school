@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<!-- Morceaux communs à toutes les pages après connexion. -->
+
+<head th:fragment="head(titre)">
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title th:text="${titre} + ' — ' + ${utilisateur.nomEtablissement}">Gestion scolaire</title>
+	<link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+
+<body>
+<header th:fragment="entete" class="entete">
+	<a th:href="@{/}" class="entete-ecole" th:text="${utilisateur.nomEtablissement}">Établissement</a>
+	<nav class="menu">
+		<a th:href="@{/annees}">Années et classes</a>
+	</nav>
+	<span class="entete-droite">
+		<span th:text="${utilisateur.nomComplet}">Nom</span>
+		<form th:action="@{/deconnexion}" method="post" class="en-ligne">
+			<button type="submit" class="bouton-lien">Se déconnecter</button>
+		</form>
+	</span>
+</header>
+
+<div th:fragment="messages">
+	<p class="alerte alerte-erreur" th:if="${erreur}" th:text="${erreur}" role="alert">Erreur</p>
+	<p class="alerte alerte-succes" th:if="${succes}" th:text="${succes}" role="status">Succès</p>
+</div>
+</body>
+</html>

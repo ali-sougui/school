@@ -27,7 +27,7 @@ stateDiagram-v2
     Terminee --> EnCours : redevenir l'année en cours
 ```
 
-Au plus une année `EnCours` par établissement (R5). `Preparation` et `Terminee` ne se distinguent
+La toute première année créée passe directement `EnCours`. Au plus une année `EnCours` par établissement (R5). `Preparation` et `Terminee` ne se distinguent
 pas en base (`en_cours = false`) : la différence n'a pas d'effet sur les règles en v1.
 On inscrit des élèves uniquement dans l'année en cours.
 
