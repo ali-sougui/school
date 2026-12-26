@@ -9,6 +9,13 @@
 
 	<section class="bloc" th:if="${anneeEnCours}">
 		<p>Année scolaire en cours : <strong th:text="${anneeEnCours.libelle}">2026-2027</strong></p>
+		<dl class="chiffres">
+			<div><dt>Élèves inscrits</dt><dd th:text="${total.effectif}">0</dd></div>
+			<div><dt>Total attendu</dt><dd th:text="${@fcfa.format(total.totalDu)}">0 FCFA</dd></div>
+			<div class="chiffre-ok"><dt>Encaissé</dt><dd th:text="${@fcfa.format(total.totalPaye)}">0 FCFA</dd></div>
+			<div class="chiffre-alerte"><dt>Reste à recouvrer</dt>
+				<dd><a th:href="@{/impayes}" th:text="${@fcfa.format(total.resteARecouvrer)}">0 FCFA</a></dd></div>
+		</dl>
 		<p class="actions">
 			<a class="bouton" th:href="@{/eleves/nouveau}">Inscrire un élève</a>
 			<a class="bouton bouton-clair" th:href="@{/eleves}">Chercher un élève</a>

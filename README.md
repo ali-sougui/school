@@ -12,7 +12,7 @@ chacun ne voit que ses propres données.
 - ✅ US4 : inscription, réinscription, liste par classe et recherche instantanée des élèves.
 - ✅ US5 : paiements (espèces, Mobile Money, virement) et annulations, solde par année.
 - ✅ US6 : reçu imprimable numéroté (montant en lettres, duplicata, mention ANNULÉ).
-- ⏳ US7 : en cours. Avancement détaillé : [Suivi de la v1](https://github.com/ali-sougui/school/issues/11).
+- ✅ US7 : solde par élève, impayés par classe (imprimables), synthèse de l'année et tableau de bord. Avancement détaillé : [Suivi de la v1](https://github.com/ali-sougui/school/issues/11).
 
 ## Prérequis
 - Java 21

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/mise-en-page :: head('Impayés')}"></head>
+<body>
+<header th:replace="~{fragments/mise-en-page :: entete}"></header>
+<main class="contenu">
+	<h1>Impayés <span th:if="${annee}" th:text="${annee.libelle}">2026-2027</span></h1>
+
+	<form th:action="@{/impayes}" method="get" class="en-ligne ne-pas-imprimer" th:if="${#lists.size(annees) > 1}">
+		<label for="anneeId">Année</label>
+		<select id="anneeId" name="anneeId" onchange="this.form.submit()">
+			<option th:each="a : ${annees}" th:value="${a.id}" th:text="${a.libelle}"
+					th:selected="${annee != null and a.id == annee.id}">2026-2027</option>
+		</select>
+		<noscript><button type="submit" class="bouton-secondaire">Afficher</button></noscript>
+	</form>
+
+	<p th:unless="${annee}" class="alerte alerte-info">Aucune année scolaire en cours.
+		<a th:href="@{/annees}">Créer ou choisir l'année</a>.</p>
+
+	<th:block th:if="${annee}">
+		<dl class="chiffres">
+			<div><dt>Total attendu</dt><dd th:text="${@fcfa.format(total.totalDu)}">0 FCFA</dd></div>
+			<div class="chiffre-ok"><dt>Encaissé</dt><dd th:text="${@fcfa.format(total.totalPaye)}">0 FCFA</dd></div>
+			<div class="chiffre-alerte"><dt>Reste à recouvrer</dt><dd th:text="${@fcfa.format(total.resteARecouvrer)}">0 FCFA</dd></div>
+			<div><dt>Élèves avec impayé</dt>
+				<dd th:text="${total.elevesAvecImpaye} + ' / ' + ${total.effectif}">0 / 0</dd></div>
+		</dl>
+
+		<table class="tableau" th:unless="${#lists.isEmpty(lignes)}">
+			<thead>
+			<tr><th>Classe</th><th class="nombre">Élèves</th><th class="nombre">Total attendu</th>
+				<th class="nombre">Encaissé</th><th class="nombre">Reste à recouvrer</th><th class="nombre">Élèves avec impayé</th></tr>
+			</thead>
+			<tbody>
+			<tr th:each="l : ${lignes}">
+				<td><a th:href="@{/classes/{id}/impayes(id=${l.classe.id})}" th:text="${l.classe.nom}">CM2 A</a></td>
+				<td class="nombre" th:text="${l.effectif}">32</td>
+				<td class="nombre" th:text="${@fcfa.format(l.totalDu)}">3 200 000 FCFA</td>
+				<td class="nombre" th:text="${@fcfa.format(l.totalPaye)}">2 000 000 FCFA</td>
+				<td class="nombre" th:text="${@fcfa.format(l.resteARecouvrer)}">1 200 000 FCFA</td>
+				<td class="nombre" th:text="${l.elevesAvecImpaye}">12</td>
+			</tr>
+			</tbody>
+			<tfoot>
+			<tr>
+				<td>Total</td>
+				<td class="nombre" th:text="${total.effectif}">0</td>
+				<td class="nombre" th:text="${@fcfa.format(total.totalDu)}">0</td>
+				<td class="nombre" th:text="${@fcfa.format(total.totalPaye)}">0</td>
+				<td class="nombre" th:text="${@fcfa.format(total.resteARecouvrer)}">0</td>
+				<td class="nombre" th:text="${total.elevesAvecImpaye}">0</td>
+			</tr>
+			</tfoot>
+		</table>
+		<p th:if="${#lists.isEmpty(lignes)}">Aucune classe pour cette année.</p>
+	</th:block>
+</main>
+</body>
+</html>

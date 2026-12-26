@@ -54,6 +54,7 @@
 		<h2>Élèves de <span th:text="${classe.nom}">CM2 A</span> (<span th:text="${#lists.size(eleves)}">0</span>)</h2>
 		<p class="actions">
 			<a class="bouton-secondaire" th:href="@{/eleves/nouveau(classeId=${classe.id})}">Inscrire un élève dans cette classe</a>
+			<a class="bouton-secondaire" th:href="@{/classes/{id}/impayes(id=${classe.id})}">Impayés de la classe</a>
 		</p>
 		<table class="tableau" th:unless="${#lists.isEmpty(eleves)}">
 			<thead><tr><th>#</th><th>Matricule</th><th>Nom</th><th>Prénom</th><th>Sexe</th></tr></thead>

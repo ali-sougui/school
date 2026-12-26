@@ -162,6 +162,8 @@ classDiagram
   montant en chiffres et en lettres (« Soixante mille francs CFA »), reste à payer **à la date d'impression**.
   L'original s'affiche juste après l'encaissement ; toute autre ouverture est marquée « DUPLICATA »
   (pas besoin d'enregistrer les impressions, donc pas d'écriture sur le paiement).
+- **Reste à recouvrer** (synthèse US7) = somme des restes **positifs** : le trop-perçu d'un élève ne
+  compense jamais la dette d'un autre.
 - **Encaissement concurrent** : l'inscription est verrouillée (`SELECT … FOR UPDATE`) pendant
   l'encaissement : deux secrétaires ne peuvent pas dépasser à deux le reste à payer (R16).
 

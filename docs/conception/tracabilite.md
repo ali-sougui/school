@@ -48,7 +48,10 @@
 | US6 | impression juste après l'encaissement | `PaiementController` | `US6_apresUnPaiementOnArriveSurLeRecuAImprimer` | ✅ |
 | US6 | R1 isolation des reçus | `PaiementService.trouver` | `US1_unAdminDeBNeVoitPasLesRecusDeA` | ✅ |
 | US7 | R19 calcul du solde | **`CalculSolde` (partie réservée, relue par Ali)** | `US7_soldeEgalFraisMoinsPaiementsNonAnnules`, `US7_sansPaiementLeResteEstLeTotalDu`, `US7_uneClasseSansFraisDoitZero`, `US7_leSoldeNeMelangePasLesElevesNiLesEtablissements`, `US7_changerDeClasseAppliqueLesFraisDeLaNouvelleClasse` | ✅ |
-| US7 | CA7.3 impayés d'une classe | `ImpayesService` | `US7_lesImpayesListentLesSoldesPositifsDuPlusGrandAuPlusPetit` | ⏳ |
+| US7 | CA7.2 fiche : dû, payé, reste, historique | `EleveController`, `fiche.html` | `US7_laFicheEleveMontreTotalDuPayeResteEtHistorique` | ✅ |
+| US7 | CA7.3 impayés d'une classe | `ImpayesService`, `impayes-classe.html` | `US7_lesImpayesListentLesSoldesPositifsDuPlusGrandAuPlusPetit`, `US7_unPaiementAnnuleRevientDansLesImpayes`, `US7_laPageDesImpayesDUneClasseAfficheLesMontantsEtLeTotal` | ✅ |
+| US7 | CA7.4 synthèse de l'année et accueil | `ImpayesService.syntheseAnnee`, `AccueilController` | `US7_laSyntheseDonneLesTotauxParClasse`, `US7_unTropPercuNeCompensePasLaDetteDUnAutre` | ✅ |
+| US7 | R1 isolation des impayés | `ClasseService.trouver`, `CalculSolde` | `US1_unAdminDeBNeVoitPasLesImpayesDeA` | ✅ |
 
 ## Décisions liées
 Les choix `D1` à `D12` de [`modele-domaine.md`](modele-domaine.md) sont appliqués (26/12/2026).
