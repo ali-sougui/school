@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title th:text="${utilisateur.nomEtablissement} + ' — Gestion scolaire'">Gestion scolaire</title>
+	<link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<header class="entete">
+	<strong th:text="${utilisateur.nomEtablissement}">Établissement</strong>
+	<span class="entete-droite">
+		<span th:text="${utilisateur.nomComplet}">Nom</span>
+		<form th:action="@{/deconnexion}" method="post" class="en-ligne">
+			<button type="submit" class="bouton-lien">Se déconnecter</button>
+		</form>
+	</span>
+</header>
+<main class="contenu">
+	<h1>Accueil</h1>
+	<p>Bienvenue, <span th:text="${utilisateur.nomComplet}">Nom</span>.</p>
+</main>
+</body>
+</html>

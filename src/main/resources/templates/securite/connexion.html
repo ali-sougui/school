@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Connexion — Gestion scolaire</title>
+	<link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body class="page-connexion">
+<main class="carte">
+	<h1>Gestion scolaire</h1>
+
+	<p class="alerte alerte-erreur" th:if="${param.erreur}" role="alert">
+		Identifiant ou mot de passe incorrect.
+	</p>
+	<p class="alerte alerte-info" th:if="${param.deconnecte}" role="status">
+		Vous êtes déconnecté.
+	</p>
+
+	<form th:action="@{/connexion}" method="post">
+		<label for="identifiant">Identifiant</label>
+		<input id="identifiant" name="identifiant" type="text" autocomplete="username" required autofocus>
+
+		<label for="motDePasse">Mot de passe</label>
+		<input id="motDePasse" name="motDePasse" type="password" autocomplete="current-password" required>
+
+		<button type="submit">Se connecter</button>
+	</form>
+</main>
+</body>
+</html>
