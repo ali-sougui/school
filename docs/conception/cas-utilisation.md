@@ -17,6 +17,7 @@ flowchart LR
 
     subgraph app[Logiciel de gestion scolaire — v1]
         US1((US1 Se connecter))
+        US1b((US1 Changer son mot de passe))
         US2a((US2 Gérer les années scolaires))
         US2b((US2 Gérer les classes))
         US3((US3 Fixer les frais d'une classe))
@@ -30,6 +31,7 @@ flowchart LR
     end
 
     admin --- US1
+    admin --- US1b
     admin --- US2a
     admin --- US2b
     admin --- US3
@@ -59,6 +61,9 @@ L'administrateur saisit son identifiant et son mot de passe et arrive sur l'accu
 - CA1.4 Toute page autre que la connexion redirige vers la connexion si l'on n'est pas connecté.
 - CA1.5 Un administrateur de l'établissement A ne voit jamais une donnée de l'établissement B, même en modifiant l'URL (R1).
 - CA1.6 Le mot de passe n'est jamais stocké en clair (R2).
+- CA1.7 L'administrateur connecté change son mot de passe : ancien exigé, nouveau d'au moins 8 caractères, confirmé, différent de l'ancien ; il est ensuite déconnecté.
+- CA1.8 Après 5 mots de passe faux pour un même identifiant, la connexion est bloquée 15 minutes (message « Trop d'essais ratés »).
+- CA1.9 Une connexion réussie remet le compteur d'essais à zéro.
 
 ### US2 — Années scolaires et classes
 - CA2.1 L'administrateur crée une année scolaire (libellé, date de début, date de fin) ; la fin est après le début (R3).

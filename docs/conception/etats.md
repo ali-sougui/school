@@ -40,5 +40,8 @@ stateDiagram-v2
     Desactive --> Actif : réactiver (par script en v1)
 ```
 
-Un compte désactivé ne peut pas se connecter (CA1.3). On ne supprime pas un compte : ses paiements
+Un compte désactivé ne peut pas se connecter (CA1.3).
+
+**Blocage temporaire** (CA1.8) : ce n'est pas un état enregistré en base. Après 5 essais ratés, l'identifiant
+est bloqué 15 minutes en mémoire (`TentativesConnexion`) ; un redémarrage de l'application le débloque. On ne supprime pas un compte : ses paiements
 et annulations doivent toujours indiquer qui les a saisis.

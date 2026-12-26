@@ -187,3 +187,4 @@ details summary { cursor: pointer; color: var(--couleur-principale); font-weight
 }
 .chiffre-alerte dd a { color: inherit; }
 @media print { .tableau { font-size: .85rem; } }
+.entete-droite a { color: #fff; }

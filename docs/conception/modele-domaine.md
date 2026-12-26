@@ -24,6 +24,7 @@ classDiagram
         String motDePasseHache
         String nomComplet
         boolean actif
+        changerMotDePasse(nouveauHache)
     }
 
     class AnneeScolaire {
@@ -172,7 +173,7 @@ classDiagram
 | # | Règle | Où elle est garantie |
 |---|-------|---------------------|
 | R1 | Toute donnée métier appartient à un établissement ; un administrateur ne lit ni n'écrit jamais les données d'un autre établissement. | colonne `etablissement_id NOT NULL` + filtre sur chaque requête (ADR 0005) |
-| R2 | Le mot de passe est stocké haché (BCrypt), jamais en clair. | `securite` |
+| R2 | Le mot de passe est stocké haché (BCrypt), jamais en clair ; 8 caractères au moins quand l'administrateur le change. | `securite`, `MotDePasseService` |
 | R3 | Une année scolaire finit après son début. | entité + contrainte `CHECK` |
 | R4 | Le libellé d'une année est unique dans l'établissement. | contrainte `UNIQUE(etablissement_id, libelle)` |
 | R5 | Au plus une année « en cours » par établissement. | index unique partiel `WHERE en_cours` |

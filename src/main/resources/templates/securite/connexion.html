@@ -13,6 +13,12 @@
 	<p class="alerte alerte-erreur" th:if="${param.erreur}" role="alert">
 		Identifiant ou mot de passe incorrect.
 	</p>
+	<p class="alerte alerte-erreur" th:if="${param.bloque}" role="alert">
+		Trop d'essais ratés. Réessayez dans 15 minutes.
+	</p>
+	<p class="alerte alerte-succes" th:if="${param.motDePasseChange}" role="status">
+		Mot de passe changé. Connectez-vous avec le nouveau mot de passe.
+	</p>
 	<p class="alerte alerte-info" th:if="${param.deconnecte}" role="status">
 		Vous êtes déconnecté.
 	</p>

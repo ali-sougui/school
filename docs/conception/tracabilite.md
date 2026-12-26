@@ -12,6 +12,9 @@
 | US1 | CA1.4 pages protégées | `SecuriteConfig` | `US1_unePageProtegeeRedirigeVersLaConnexion`, `US1_laPageDeConnexionEstAccessibleSansEtreConnecte` | ✅ |
 | US1 | R1 / CA1.5 isolation A ≠ B | `UtilisateurConnecte` (établissement lu en base) ; **filtre d'Ali** + repositories pour les US suivantes | `US1_unAdminDeANeVoitJamaisLesDonneesDeB` (accueil) ; un test par écran à chaque US | ✅ accueil · ⏳ autres écrans |
 | US1 | R2 mot de passe haché (BCrypt, préfixe `{bcrypt}`) | `SecuriteConfig.passwordEncoder`, `scripts/creer-*.sql` | `US1_leMotDePasseEstStockeHache` | ✅ |
+| US1 | CA1.7 changer son mot de passe | `MotDePasseService`, `MotDePasseController` | `US1_unAdministrateurChangeSonMotDePasse`, `US1_leChangementDeMotDePasseExigeLAncienEtUnNouveauConfirmeDe8Caracteres` | ✅ |
+| US1 | CA1.8 blocage après 5 essais | `TentativesConnexion`, `SecuriteConfig` | `US1_apresCinqEchecsLeCompteEstBloqueQuinzeMinutes`, `US1_apresCinqEssaisRatesLaConnexionEstBloquee` | ✅ |
+| US1 | CA1.9 remise à zéro après succès | `TentativesConnexion` | `US1_uneConnexionReussieRemetLeCompteurAZero`, `US1_uneConnexionReussieRemetLesEssaisAZero` | ✅ |
 | US2 | R3 fin après début | `AnneeScolaire`, `CHECK` | `US2_uneAnneeDoitFinirApresSonDebut`, `US2_uneAnneeAvecDatesIncoherentesAfficheUneErreur` | ✅ |
 | US2 | R4 libellé unique | `AnneeScolaireService`, `UNIQUE` | `US2_deuxAnneesNePeuventPasAvoirLeMemeLibelle` | ✅ |
 | US2 | R5 une seule année en cours | `AnneeScolaireService`, index partiel | `US2_uneSeuleAnneeEnCoursParEtablissement`, `US2_redefinirLAnneeDejaEnCoursLaLaisseEnCours` | ✅ |

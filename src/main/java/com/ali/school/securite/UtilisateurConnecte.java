@@ -27,7 +27,13 @@ public final class UtilisateurConnecte implements UserDetails {
 
 	private final boolean actif;
 
+	private final boolean bloque;
+
 	UtilisateurConnecte(Utilisateur utilisateur, String nomEtablissement) {
+		this(utilisateur, nomEtablissement, false);
+	}
+
+	UtilisateurConnecte(Utilisateur utilisateur, String nomEtablissement, boolean bloque) {
 		this.id = utilisateur.getId();
 		this.etablissementId = utilisateur.getEtablissementId();
 		this.nomEtablissement = nomEtablissement;
@@ -35,6 +41,7 @@ public final class UtilisateurConnecte implements UserDetails {
 		this.motDePasseHache = utilisateur.getMotDePasseHache();
 		this.nomComplet = utilisateur.getNomComplet();
 		this.actif = utilisateur.isActif();
+		this.bloque = bloque;
 	}
 
 	public Long getId() {
@@ -67,6 +74,12 @@ public final class UtilisateurConnecte implements UserDetails {
 	@Override
 	public Collection<? extends GrantedAuthority> getAuthorities() {
 		return List.of(new SimpleGrantedAuthority("ROLE_ADMIN"));
+	}
+
+	/** Trop d'essais ratés : connexion refusée pendant 15 minutes (CA1.8). */
+	@Override
+	public boolean isAccountNonLocked() {
+		return !bloque;
 	}
 
 	/** Un compte désactivé ne peut pas se connecter (CA1.3). */

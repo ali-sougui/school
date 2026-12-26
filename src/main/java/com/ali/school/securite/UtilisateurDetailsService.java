@@ -16,9 +16,13 @@ class UtilisateurDetailsService implements UserDetailsService {
 
 	private final EtablissementRepository etablissements;
 
-	UtilisateurDetailsService(UtilisateurRepository utilisateurs, EtablissementRepository etablissements) {
+	private final TentativesConnexion tentatives;
+
+	UtilisateurDetailsService(UtilisateurRepository utilisateurs, EtablissementRepository etablissements,
+			TentativesConnexion tentatives) {
 		this.utilisateurs = utilisateurs;
 		this.etablissements = etablissements;
+		this.tentatives = tentatives;
 	}
 
 	@Override
@@ -31,7 +35,7 @@ class UtilisateurDetailsService implements UserDetailsService {
 		String nomEtablissement = etablissements.findById(utilisateur.getEtablissementId())
 			.map(Etablissement::getNom)
 			.orElseThrow(() -> new IllegalStateException("Établissement introuvable pour un utilisateur existant"));
-		return new UtilisateurConnecte(utilisateur, nomEtablissement);
+		return new UtilisateurConnecte(utilisateur, nomEtablissement, tentatives.estBloque(identifiant));
 	}
 
 }
