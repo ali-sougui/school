@@ -158,6 +158,10 @@ classDiagram
   « Trop-perçu ». Le remboursement n'est pas géré en v1 (hors périmètre : à décider si le cas arrive).
 - **Paiement d'une année passée** : permis (rattrapage d'arriérés) ; le paiement est rattaché à l'inscription
   de l'année concernée.
+- **Reçu** (US6) : pas de table « reçu » ; le reçu est une vue du paiement. Numéro sur 6 chiffres (D5),
+  montant en chiffres et en lettres (« Soixante mille francs CFA »), reste à payer **à la date d'impression**.
+  L'original s'affiche juste après l'encaissement ; toute autre ouverture est marquée « DUPLICATA »
+  (pas besoin d'enregistrer les impressions, donc pas d'écriture sur le paiement).
 - **Encaissement concurrent** : l'inscription est verrouillée (`SELECT … FOR UPDATE`) pendant
   l'encaissement : deux secrétaires ne peuvent pas dépasser à deux le reste à payer (R16).
 

@@ -57,6 +57,7 @@
 						 th:text="${p.motifAnnulation} + ' (' + ${p.annulePar} + ')'">motif</div>
 				</td>
 				<td class="actions-ligne">
+					<a th:href="@{/paiements/{id}/recu(id=${p.paiementId})}">Reçu</a>
 					<details th:unless="${p.annule()}">
 						<summary>Annuler</summary>
 						<form th:action="@{/paiements/{id}/annulation(id=${p.paiementId})}" method="post"

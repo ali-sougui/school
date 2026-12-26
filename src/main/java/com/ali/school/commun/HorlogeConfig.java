@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Configuration;
 
 /** L'heure officielle de l'application est celle de N'Djamena, quel que soit le serveur. */
 @Configuration
-class HorlogeConfig {
+public class HorlogeConfig {
 
 	public static final ZoneId FUSEAU = ZoneId.of("Africa/Ndjamena");
 

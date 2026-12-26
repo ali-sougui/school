@@ -42,7 +42,11 @@
 | US5 | CA5.1 écran d'encaissement | `PaiementController`, `fiche.html` | `US5_lAdministrateurEnregistreUnPaiementDepuisLEcran`, `US5_uneSaisieInvalideAfficheUneErreurSansRienEnregistrer` | ✅ |
 | US5 | R1 isolation paiements | FK composites, `trouverInscription` | `US1_unAdminDeBNePeutNiEncaisserNiAnnulerChezA` | ✅ |
 | US6 | R17 numéros sans trou ni doublon | `Compteurs`, `PaiementService` | `US6_lesNumerosDeRecuSeSuiventSansTrou`, `US6_deuxPaiementsSimultanesOntDesNumerosDifferents` | ✅ |
-| US6 | R18 reçu annulé marqué | template reçu | `US6_leRecuDUnPaiementAnnuleAfficheAnnule` | ⏳ |
+| US6 | R18 reçu annulé marqué | `recu.html` | `US6_leRecuDUnPaiementAnnuleAfficheAnnule` | ✅ |
+| US6 | CA6.2 contenu du reçu, montant en lettres | `RecuController`, `MontantEnLettres` | `US6_leRecuAfficheToutesLesInformationsDuPaiement`, `US6_leMontantEstEcritEnLettres` (30 cas), `US6_surLeRecuLeMontantCommenceParUneMajusculeEtFiniParFrancsCfa` | ✅ |
+| US6 | CA6.4 duplicata | `RecuController` | `US6_uneReimpressionPorteLaMentionDuplicata` | ✅ |
+| US6 | impression juste après l'encaissement | `PaiementController` | `US6_apresUnPaiementOnArriveSurLeRecuAImprimer` | ✅ |
+| US6 | R1 isolation des reçus | `PaiementService.trouver` | `US1_unAdminDeBNeVoitPasLesRecusDeA` | ✅ |
 | US7 | R19 calcul du solde | **`CalculSolde` (partie réservée, relue par Ali)** | `US7_soldeEgalFraisMoinsPaiementsNonAnnules`, `US7_sansPaiementLeResteEstLeTotalDu`, `US7_uneClasseSansFraisDoitZero`, `US7_leSoldeNeMelangePasLesElevesNiLesEtablissements`, `US7_changerDeClasseAppliqueLesFraisDeLaNouvelleClasse` | ✅ |
 | US7 | CA7.3 impayés d'une classe | `ImpayesService` | `US7_lesImpayesListentLesSoldesPositifsDuPlusGrandAuPlusPetit` | ⏳ |
 

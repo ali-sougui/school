@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/mise-en-page :: head(${titre})}"></head>
+<body>
+<header th:replace="~{fragments/mise-en-page :: entete}"></header>
+<main class="contenu">
+	<div class="ne-pas-imprimer">
+		<div th:replace="~{fragments/mise-en-page :: messages}"></div>
+		<p class="actions">
+			<button type="button" onclick="window.print()">Imprimer le reçu</button>
+			<a class="bouton bouton-clair" th:href="@{/eleves/{id}(id=${eleve.id})}">Retour à la fiche de l'élève</a>
+		</p>
+	</div>
+
+	<article class="recu" th:classappend="${paiement.annule()} ? 'recu-annule'">
+		<div class="tampon" th:if="${paiement.annule()}">ANNULÉ</div>
+		<div class="mention-duplicata" th:if="${duplicata}">DUPLICATA</div>
+
+		<header class="recu-entete">
+			<div>
+				<strong class="recu-ecole" th:text="${etablissement.nom}">Lycée ABC</strong><br>
+				<span th:text="${etablissement.ville}">N'Djamena</span>
+			</div>
+			<div class="recu-numero">
+				REÇU N° <strong th:text="${@recus.format(paiement.numeroRecu)}">000001</strong><br>
+				<span th:text="'Année scolaire ' + ${annee.libelle}">Année scolaire 2026-2027</span>
+			</div>
+		</header>
+
+		<dl class="recu-details">
+			<dt>Reçu de</dt>
+			<dd><strong th:text="${eleve.nom} + ' ' + ${eleve.prenom}">ABAKAR Fatimé</strong>
+				— matricule <span th:text="${eleve.matricule}">2026-0001</span>
+				— classe <span th:text="${classe.nom}">CM2 A</span></dd>
+			<dt th:if="${eleve.nomTuteur}">Parent / tuteur</dt>
+			<dd th:if="${eleve.nomTuteur}" th:text="${eleve.nomTuteur}">Abakar Mahamat</dd>
+			<dt>La somme de</dt>
+			<dd><strong class="recu-montant" th:text="${@fcfa.format(paiement.montant)}">60 000 FCFA</strong><br>
+				<em th:text="${montantEnLettres}">Soixante mille francs CFA</em></dd>
+			<dt>Objet</dt>
+			<dd>Frais de scolarité <span th:text="${annee.libelle}">2026-2027</span></dd>
+			<dt>Mode de paiement</dt>
+			<dd><span th:text="${paiement.mode.libelle}">Mobile Money</span>
+				<span th:if="${paiement.operateur}" th:text="'(' + ${paiement.operateur.libelle} + ')'">(Airtel Money)</span>
+				<span th:if="${paiement.reference}" th:text="'— référence ' + ${paiement.reference}">— référence</span></dd>
+			<dt>Date du paiement</dt>
+			<dd th:text="${#temporals.format(paiement.datePaiement, 'dd/MM/yyyy')}">26/12/2026</dd>
+			<dt>Reste à payer à ce jour</dt>
+			<dd th:text="${solde.reste() > 0} ? ${@fcfa.format(solde.reste())} : 'Soldé'">40 000 FCFA</dd>
+		</dl>
+
+		<p class="recu-annulation" th:if="${paiement.annule()}">
+			Paiement annulé le <span th:text="${#temporals.format(annuleLe, 'dd/MM/yyyy')}">27/12/2026</span>
+			par <span th:text="${paiement.annulePar}">Admin</span> — motif : <span th:text="${paiement.motifAnnulation}">erreur</span>.
+		</p>
+
+		<footer class="recu-pied">
+			<div>Saisi le <span th:text="${#temporals.format(saisiLe, 'dd/MM/yyyy à HH:mm')}">26/12/2026 à 10:42</span><br>
+				par <span th:text="${paiement.saisiPar}">Fatimé Abakar</span></div>
+			<div class="signature">Signature et cachet</div>
+		</footer>
+	</article>
+</main>
+</body>
+</html>
