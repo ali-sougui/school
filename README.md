@@ -45,5 +45,6 @@ Les raisons de ces choix sont dans [`docs/adr/`](docs/adr/).
 
 ## Documentation
 - [`docs/adr/`](docs/adr/) : décisions d'architecture
-- `docs/conception/` : cas d'utilisation, modèle du domaine, séquences, états, traçabilité (à venir)
+- [`docs/conception/`](docs/conception/) : cas d'utilisation, modèle du domaine, séquences, états, traçabilité
+- [Suivi de l'avancement](https://github.com/ali-sougui/school/issues/11) : tableau de bord de la v1
 - [`CHANGELOG.md`](CHANGELOG.md) : évolutions visibles

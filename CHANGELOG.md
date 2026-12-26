@@ -10,3 +10,6 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 - Configuration de la base par variables d'environnement (fichier `.env` local, jamais commité).
 - CI GitHub Actions qui lance `./mvnw verify` sur chaque pull request.
 - Documentation : README, ADR 0003 (Spring Boot 4).
+- Conception initiale de la v1 (`docs/conception/`) : cas d'utilisation, modèle du domaine,
+  séquences (connexion, inscription, paiement, annulation), états, traçabilité.
+- ADR 0004 (annulation d'un paiement par une écriture séparée), ADR 0005 (isolation entre établissements).
