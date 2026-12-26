@@ -6,8 +6,8 @@ d'abord pour le Tchad. La v1 couvre l'inscription des élèves et le suivi des f
 chacun ne voit que ses propres données.
 
 ## État actuel
-Socle technique uniquement : l'application démarre et se connecte à PostgreSQL.
-Aucune fonctionnalité métier n'est encore disponible. Voir `CHANGELOG.md`.
+- ✅ US1 : connexion d'un administrateur à son établissement.
+- ⏳ US2 à US7 : en cours. Avancement détaillé : [Suivi de la v1](https://github.com/ali-sougui/school/issues/11).
 
 ## Prérequis
 - Java 21
@@ -19,6 +19,34 @@ cp .env.example .env          # une seule fois, puis choisir un mot de passe dan
 docker compose up -d          # démarre PostgreSQL
 ./mvnw spring-boot:run        # démarre l'application sur http://localhost:8080
 ```
+
+## Créer un établissement et ses comptes
+Il n'y a pas d'écran pour cela en v1 (décision D1) : on utilise les scripts de `scripts/`,
+avec la base lancée (`docker-compose up -d`).
+
+```bash
+# Nouvel établissement + son premier administrateur
+docker-compose exec -T postgres psql -U school -d school \
+  -v nom="Lycée ABC" -v ville="N'Djamena" \
+  -v identifiant="secretariat.lycee-abc" -v nom_complet="Fatimé Abakar" \
+  -v mot_de_passe="un-mot-de-passe-solide" \
+  < scripts/creer-etablissement.sql
+
+# Administrateur supplémentaire dans un établissement existant (son id)
+docker-compose exec -T postgres psql -U school -d school \
+  -v etablissement_id=1 -v identifiant="direction.lycee-abc" \
+  -v nom_complet="Moussa Mahamat" -v mot_de_passe="un-mot-de-passe-solide" \
+  < scripts/creer-administrateur.sql
+
+# Désactiver / réactiver un compte
+docker-compose exec -T postgres psql -U school -d school \
+  -c "UPDATE utilisateur SET actif = FALSE WHERE identifiant = 'secretariat.lycee-abc'"
+```
+Le mot de passe est haché par PostgreSQL (BCrypt) avant d'être enregistré : il n'est jamais stocké en clair.
+Attention : il reste dans l'historique du terminal ; donnez un mot de passe provisoire et changez-le
+quand l'écran de changement de mot de passe existera.
+
+Ensuite : http://localhost:8080 → page de connexion.
 
 ## Tests
 ```bash
