@@ -1,0 +1,38 @@
+# Traçabilité — US → règles → classes → tests
+
+> Mise à jour dans **chaque** PR qui ajoute ou change une règle, une classe ou un test.
+> Colonne « État » : ⏳ prévu · ✅ test écrit et vert.
+> Les noms de tests sont prévus et pourront être ajustés à l'écriture (le tableau sera corrigé dans la même PR).
+
+| US | Règle / critère | Classes | Test(s) | État |
+|----|-----------------|---------|---------|------|
+| US1 | CA1.1 connexion réussie | `securite.*` | `US1_unAdministrateurSeConnecteAvecSonMotDePasse` | ⏳ |
+| US1 | CA1.2 message unique en cas d'erreur | `securite.*` | `US1_unMauvaisMotDePasseAfficheUnMessageGenerique` | ⏳ |
+| US1 | CA1.3 compte désactivé | `Utilisateur` | `US1_unCompteDesactiveNePeutPasSeConnecter` | ⏳ |
+| US1 | CA1.4 pages protégées | config sécurité | `US1_unePageProtegeeRedirigeVersLaConnexion` | ⏳ |
+| US1 | R1 / CA1.5 isolation A ≠ B | **filtre d'Ali** + tous les repositories | `US1_unAdminDeANeVoitJamaisLesDonneesDeB` (un par écran) | ⏳ |
+| US1 | R2 mot de passe haché | `securite.*` | `US1_leMotDePasseEstStockeHache` | ⏳ |
+| US2 | R3 fin après début | `AnneeScolaire` | `US2_uneAnneeDoitFinirApresSonDebut` | ⏳ |
+| US2 | R4 libellé unique | `AnneeScolaire`, migration | `US2_deuxAnneesNePeuventPasAvoirLeMemeLibelle` | ⏳ |
+| US2 | R5 une seule année en cours | `AnneeScolaireService`, index partiel | `US2_uneSeuleAnneeEnCoursParEtablissement` | ⏳ |
+| US2 | R6 nom de classe unique dans l'année | `Classe`, migration | `US2_deuxClassesDeLaMemeAnneeNePeuventPasAvoirLeMemeNom` | ⏳ |
+| US3 | R7 montants entiers ≥ 0 | `FraisClasse` | `US3_unFraisNePeutPasEtreNegatif` | ⏳ |
+| US3 | R8 frais modifiables, solde suit | `FraisClasseService` | `US3_modifierLesFraisChangeLeSolde` | ⏳ |
+| US4 | R9 matricule unique et automatique | `InscriptionService` | `US4_chaqueNouvelEleveRecoitUnMatriculeUnique` | ⏳ |
+| US4 | R10 une inscription par année | `Inscription`, migration | `US4_unEleveNePeutPasEtreInscritDeuxFoisLaMemeAnnee` | ⏳ |
+| US4 | CA4.3 réinscription | `InscriptionService` | `US4_unEleveConnuSeReinscritSansRessaisie` | ⏳ |
+| US4 | CA4.6 recherche dans l'établissement | `EleveRepository` | `US4_laRechercheIgnoreAccentsEtMajuscules` | ⏳ |
+| US5 | R11 montant > 0 | `Paiement` | `US5_unPaiementDoitAvoirUnMontantPositif` | ⏳ |
+| US5 | R12 champs selon le mode | `Paiement` | `US5_unPaiementMobileMoneyExigeOperateurEtReference` | ⏳ |
+| US5 | R13 pas de date future | `PaiementService` | `US5_unPaiementNePeutPasEtreDateDansLeFutur` | ⏳ |
+| US5 | R14 paiement immuable | `Paiement`, migration (trigger) | `US5_unPaiementNeSePeutPasEtreModifie`, `US5_unPaiementNeSePeutPasEtreSupprime` | ⏳ |
+| US5 | R15 annulation unique, motif obligatoire | `AnnulationPaiement` | `US5_unPaiementNeSAnnuleQuUneFois`, `US5_uneAnnulationExigeUnMotif` | ⏳ |
+| US5 | R16 pas de trop-perçu | `PaiementService` | `US5_unPaiementNePeutPasDepasserLeResteAPayer` | ⏳ |
+| US6 | R17 numéros sans trou ni doublon | `CompteurRecu`, `PaiementService` | `US6_lesNumerosDeRecuSeSuiventSansTrou`, `US6_deuxPaiementsSimultanesOntDesNumerosDifferents` | ⏳ |
+| US6 | R18 reçu annulé marqué | template reçu | `US6_leRecuDUnPaiementAnnuleAfficheAnnule` | ⏳ |
+| US7 | R19 calcul du solde | **`CalculSolde` (Ali)** | `US7_soldeEgalFraisMoinsPaiementsNonAnnules` (proposé, à valider par Ali) | ⏳ |
+| US7 | CA7.3 impayés d'une classe | `ImpayesService` | `US7_lesImpayesListentLesSoldesPositifsDuPlusGrandAuPlusPetit` | ⏳ |
+
+## Décisions liées
+Les choix `D1` à `D11` de [`modele-domaine.md`](modele-domaine.md) attendent la validation d'Ali
+(issue GitHub avec l'étiquette `décision`).

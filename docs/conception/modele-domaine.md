@@ -1,0 +1,173 @@
+# Modèle du domaine — v1
+
+> Statut : **proposition, à valider par Ali**. Les choix marqués `Dx` sont des décisions
+> à confirmer (liste en bas de page et dans l'issue GitHub `décision`).
+
+## Diagramme de classes
+
+Toutes les classes sauf `Etablissement` portent un `etablissementId` (non affiché pour alléger le
+diagramme) : règle non négociable n°1.
+
+```mermaid
+classDiagram
+    direction LR
+
+    class Etablissement {
+        Long id
+        String nom
+        String ville
+    }
+
+    class Utilisateur {
+        Long id
+        String identifiant
+        String motDePasseHache
+        String nomComplet
+        boolean actif
+    }
+
+    class AnneeScolaire {
+        Long id
+        String libelle
+        LocalDate dateDebut
+        LocalDate dateFin
+        boolean enCours
+    }
+
+    class Classe {
+        Long id
+        String nom
+    }
+
+    class FraisClasse {
+        Long id
+        long montantInscription
+        long montantScolarite
+        total() long
+    }
+
+    class Eleve {
+        Long id
+        String matricule
+        String nom
+        String prenom
+        Sexe sexe
+        LocalDate dateNaissance
+        String nomTuteur
+        String telephoneTuteur
+    }
+
+    class Inscription {
+        Long id
+        LocalDate dateInscription
+    }
+
+    class Paiement {
+        Long id
+        long numeroRecu
+        long montant
+        ModePaiement mode
+        OperateurMobileMoney operateur
+        String reference
+        LocalDate datePaiement
+        Instant saisiLe
+    }
+
+    class AnnulationPaiement {
+        Long id
+        String motif
+        Instant annuleLe
+    }
+
+    class CompteurRecu {
+        long dernierNumero
+    }
+
+    class ModePaiement {
+        <<enumeration>>
+        ESPECES
+        MOBILE_MONEY
+        VIREMENT
+    }
+
+    class OperateurMobileMoney {
+        <<enumeration>>
+        AIRTEL_MONEY
+        MOOV_MONEY
+    }
+
+    class Sexe {
+        <<enumeration>>
+        F
+        M
+    }
+
+    Etablissement "1" --> "*" Utilisateur
+    Etablissement "1" --> "*" AnneeScolaire
+    Etablissement "1" --> "*" Eleve
+    Etablissement "1" --> "1" CompteurRecu
+    AnneeScolaire "1" --> "*" Classe
+    Classe "1" --> "0..1" FraisClasse
+    Eleve "1" --> "*" Inscription
+    Classe "1" --> "*" Inscription
+    Inscription "1" --> "*" Paiement
+    Paiement "1" --> "0..1" AnnulationPaiement
+    Utilisateur "1" --> "*" Paiement : saisitPar
+    Utilisateur "1" --> "*" AnnulationPaiement : annulePar
+```
+
+### Pourquoi ces classes
+
+- **`Eleve` et `Inscription` sont séparés** : l'élève est la personne (identité, tuteur), l'inscription
+  est « cet élève dans cette classe pour cette année ». Un élève revient l'année suivante sans ressaisie,
+  et ses paiements restent rattachés à la bonne année.
+- **`FraisClasse` est séparé de `Classe`** : il correspond au package `frais` (US3) et permet de créer
+  une classe avant d'en connaître les tarifs. Une classe sans frais a un total dû de 0.
+- **`AnnulationPaiement` est une classe à part** (ADR 0004) : annuler n'écrit jamais dans `Paiement`.
+  Un paiement est « annulé » s'il existe une annulation qui le désigne.
+- **`CompteurRecu`** : un compteur par établissement pour numéroter les reçus sans trou. C'est la seule
+  table où une ligne est mise à jour pendant un paiement — et ce n'est pas la table des paiements.
+- **Le solde n'est pas stocké** : il est toujours recalculé (R19). Pas de risque d'un solde stocké
+  qui ne correspond plus aux paiements.
+
+## Règles métier (invariants)
+
+| # | Règle | Où elle est garantie |
+|---|-------|---------------------|
+| R1 | Toute donnée métier appartient à un établissement ; un administrateur ne lit ni n'écrit jamais les données d'un autre établissement. | colonne `etablissement_id NOT NULL` + filtre sur chaque requête (ADR 0005) |
+| R2 | Le mot de passe est stocké haché (BCrypt), jamais en clair. | `securite` |
+| R3 | Une année scolaire finit après son début. | entité + contrainte `CHECK` |
+| R4 | Le libellé d'une année est unique dans l'établissement. | contrainte `UNIQUE(etablissement_id, libelle)` |
+| R5 | Au plus une année « en cours » par établissement. | index unique partiel `WHERE en_cours` |
+| R6 | Le nom d'une classe est unique dans son année. | `UNIQUE(annee_id, nom)` |
+| R7 | Les montants sont des entiers en FCFA (`long`), ≥ 0 pour les frais, > 0 pour un paiement. Jamais `double`/`float`. | type Java + `CHECK` |
+| R8 | Les frais d'une classe sont modifiables ; le solde des élèves suit le nouveau montant (D4). | calcul du solde à la demande |
+| R9 | Le matricule d'un élève est unique dans l'établissement et attribué automatiquement. | `UNIQUE(etablissement_id, matricule)` |
+| R10 | Un élève a au plus une inscription par année scolaire. | `UNIQUE(eleve_id, annee_id)` sur `inscription` |
+| R11 | Un paiement porte sur une inscription, a un montant > 0, un mode et une date. | entité + `NOT NULL` + `CHECK` |
+| R12 | Mobile Money : opérateur et référence obligatoires. Virement : référence obligatoire. Espèces : ni opérateur ni référence. | entité + `CHECK` |
+| R13 | La date d'un paiement n'est jamais dans le futur (fuseau `Africa/Ndjamena`). | service |
+| R14 | **Un paiement n'est jamais modifié ni supprimé.** | aucune méthode de modification ; droits SQL / trigger (ADR 0004) |
+| R15 | Une annulation désigne un seul paiement, a un motif non vide, n'est elle-même jamais modifiée, supprimée ni annulée. Un paiement est annulé au plus une fois. | `UNIQUE(paiement_id)` + mêmes protections que R14 |
+| R16 | Un paiement ne peut pas dépasser le solde restant de l'inscription (D3). | service, dans la même transaction que l'enregistrement |
+| R17 | Le numéro de reçu est unique dans l'établissement, se suit sans trou, n'est jamais réutilisé (D5). | `CompteurRecu` verrouillé dans la transaction + `UNIQUE(etablissement_id, numero_recu)` |
+| R18 | Un paiement annulé garde son reçu ; le reçu affiche « ANNULÉ ». | affichage |
+| R19 | **Solde d'une inscription = (frais d'inscription + frais de scolarité de la classe) − somme des paiements non annulés.** | calcul **réservé à Ali** |
+
+## Décisions à valider
+
+Chaque décision a une proposition. Si tu es d'accord avec tout, un « OK pour tout » suffit.
+
+| # | Question | Proposition |
+|---|----------|-------------|
+| D1 | Qui crée les établissements et les comptes administrateur ? | Toi, par un script (pas d'écran « super-admin » en v1). Plusieurs comptes possibles par établissement. |
+| D2 | Frais : échéancier, réductions, bourses ? | Non en v1 : un montant d'inscription + un montant de scolarité pour l'année. |
+| D3 | Un parent peut-il payer plus que ce qu'il doit ? | Non, refusé (pas d'avoir à gérer). |
+| D4 | Peut-on changer les frais d'une classe en cours d'année ? | Oui ; le solde des élèves change en conséquence. |
+| D5 | Numéro de reçu : par année ou continu ? | Continu par établissement, affiché sur 6 chiffres (`000123`). |
+| D6 | Champs obligatoires d'un élève ? | Nom, prénom, sexe. Le reste facultatif. |
+| D7 | Opérateurs Mobile Money ? | Airtel Money et Moov Money. |
+| D8 | Annulation : motif obligatoire ? | Oui, texte libre obligatoire. |
+| D9 | Qu'est-ce qu'un « impayé » ? | Un élève de l'année en cours dont le solde est > 0 (pas de notion de retard sans échéancier). |
+| D10 | Un paiement est-il affecté à « inscription » ou à « scolarité » ? | Non : il réduit le total dû de l'inscription. |
+| D11 | L'identifiant de connexion | Unique dans toute l'application (ex. `secretariat.lycee-abc`), pour savoir à quel établissement appartient l'utilisateur dès la connexion. |
