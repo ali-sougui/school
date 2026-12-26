@@ -133,6 +133,8 @@ classDiagram
 - **Isolation aussi en base** : chaque table a une contrainte `UNIQUE (id, etablissement_id)` et les
   liens entre tables sont des clés étrangères composites `(x_id, etablissement_id)`. La base refuse
   donc de relier une classe de l'école A à une année de l'école B, même si le code se trompait.
+- **Une classe sans frais** est signalée « Frais non fixés » sur l'écran de l'année ; son total dû vaut 0.
+- **Saisie des montants** : « 100 000 » ou « 100000 » acceptés ; virgule, point, signe moins et lettres refusés.
 - **La première année créée devient automatiquement l'année en cours** (évite un écran vide au démarrage).
 - **Seule exception à R1** : la recherche d'un utilisateur par identifiant au moment de la connexion
   n'est pas filtrée, puisque c'est elle qui donne l'établissement (D11 : identifiant unique global).

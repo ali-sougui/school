@@ -104,3 +104,5 @@ button {
 	background: #fff;
 	border: 1px solid var(--couleur-principale);
 }
+.frais-en-ligne { display: flex; gap: .4rem; align-items: center; }
+.frais-en-ligne input { width: 8rem; margin: 0; padding: .3rem; }
