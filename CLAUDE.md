@@ -49,7 +49,8 @@ La conception est la source de vérité. Le code la suit, jamais l'inverse.
 - `tracabilite.md` : tableau US → règles métier → classes → tests qui les vérifient
 
 ### Règle de synchronisation (obligatoire)
-- Avant de coder une US : vérifier que sa conception existe ; sinon la proposer d'abord et attendre validation.
+- Avant de coder une US : vérifier que sa conception existe ; sinon l'écrire d'abord (dans sa propre PR).
+  Les règles non encore validées par Ali sont marquées « à valider » dans la conception.
 - Toute modification du code qui change le domaine (entité, attribut, relation, règle), un flux ou un état
   met à jour la conception correspondante DANS LA MÊME pull request.
 - En fin de tâche : vérifier explicitement que les entités et migrations correspondent au diagramme
@@ -87,7 +88,14 @@ La conception est la source de vérité. Le code la suit, jamais l'inverse.
 - Le calcul du solde d'un élève
 
 ## Façon de travailler
-- Toujours proposer un plan avant de coder ; attendre la validation.
+- **Mode autonome** : Claude enchaîne les tâches sans attendre de validation et explique ses choix dans chaque PR.
+  Il s'arrête et ouvre une issue avec l'étiquette `décision` uniquement pour :
+  une règle métier incertaine qui touche l'argent ou les données des élèves, une nouvelle dépendance,
+  les parties réservées à Ali, ou un changement des règles non négociables.
+  En attendant la réponse, il avance sur ce qui n'en dépend pas.
+- **Suivi** : l'issue épinglée « 📋 Suivi de la v1 » est mise à jour à chaque étape (tableau + commentaire).
+- **Fusion** : Claude ne fusionne jamais une PR ; Ali relit et fusionne. Les branches sont empilées
+  (chaque PR part de la précédente) tant que les précédentes ne sont pas fusionnées.
 - Une tâche = une issue = une branche (`feat/...`, `fix/...`, `docs/...`) = une pull request.
   Jamais de commit direct sur `main`.
 - Messages de commit au format Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`, `chore:`).
