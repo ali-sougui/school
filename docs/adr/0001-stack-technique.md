@@ -1,6 +1,6 @@
 # ADR 0001 — Stack technique de la v1
 
-- Statut : accepté
+- Statut : accepté — version de Spring Boot modifiée par l'ADR 0003 (Spring Boot 4)
 - Date : 2026-11-24
 
 ## Contexte
