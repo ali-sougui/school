@@ -6,6 +6,9 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ## [Non publié]
 
 ### Ajouté
+- **US1 Connexion** : page de connexion, accueil de l'établissement, déconnexion. Un message unique
+  en cas d'erreur, comptes désactivables, mots de passe hachés (BCrypt).
+- Scripts `scripts/creer-etablissement.sql` et `scripts/creer-administrateur.sql`.
 - Socle technique : Spring Boot 4, PostgreSQL 17 en local via Docker Compose, Flyway, tests Testcontainers.
 - Configuration de la base par variables d'environnement (fichier `.env` local, jamais commité).
 - CI GitHub Actions qui lance `./mvnw verify` sur chaque pull request.

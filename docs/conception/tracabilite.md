@@ -6,12 +6,12 @@
 
 | US | Règle / critère | Classes | Test(s) | État |
 |----|-----------------|---------|---------|------|
-| US1 | CA1.1 connexion réussie | `securite.*` | `US1_unAdministrateurSeConnecteAvecSonMotDePasse` | ⏳ |
-| US1 | CA1.2 message unique en cas d'erreur | `securite.*` | `US1_unMauvaisMotDePasseAfficheUnMessageGenerique` | ⏳ |
-| US1 | CA1.3 compte désactivé | `Utilisateur` | `US1_unCompteDesactiveNePeutPasSeConnecter` | ⏳ |
-| US1 | CA1.4 pages protégées | config sécurité | `US1_unePageProtegeeRedirigeVersLaConnexion` | ⏳ |
-| US1 | R1 / CA1.5 isolation A ≠ B | **filtre d'Ali** + tous les repositories | `US1_unAdminDeANeVoitJamaisLesDonneesDeB` (un par écran) | ⏳ |
-| US1 | R2 mot de passe haché | `securite.*` | `US1_leMotDePasseEstStockeHache` | ⏳ |
+| US1 | CA1.1 connexion réussie | `SecuriteConfig`, `UtilisateurDetailsService` | `US1_unAdministrateurSeConnecteAvecSonMotDePasse` | ✅ |
+| US1 | CA1.2 message unique en cas d'erreur | `SecuriteConfig`, `connexion.html` | `US1_unMauvaisMotDePasseAfficheUnMessageGenerique` | ✅ |
+| US1 | CA1.3 compte désactivé | `UtilisateurConnecte.isEnabled` | `US1_unCompteDesactiveNePeutPasSeConnecter` | ✅ |
+| US1 | CA1.4 pages protégées | `SecuriteConfig` | `US1_unePageProtegeeRedirigeVersLaConnexion`, `US1_laPageDeConnexionEstAccessibleSansEtreConnecte` | ✅ |
+| US1 | R1 / CA1.5 isolation A ≠ B | `UtilisateurConnecte` (établissement lu en base) ; **filtre d'Ali** + repositories pour les US suivantes | `US1_unAdminDeANeVoitJamaisLesDonneesDeB` (accueil) ; un test par écran à chaque US | ✅ accueil · ⏳ autres écrans |
+| US1 | R2 mot de passe haché (BCrypt, préfixe `{bcrypt}`) | `SecuriteConfig.passwordEncoder`, `scripts/creer-*.sql` | `US1_leMotDePasseEstStockeHache` | ✅ |
 | US2 | R3 fin après début | `AnneeScolaire` | `US2_uneAnneeDoitFinirApresSonDebut` | ⏳ |
 | US2 | R4 libellé unique | `AnneeScolaire`, migration | `US2_deuxAnneesNePeuventPasAvoirLeMemeLibelle` | ⏳ |
 | US2 | R5 une seule année en cours | `AnneeScolaireService`, index partiel | `US2_uneSeuleAnneeEnCoursParEtablissement` | ⏳ |

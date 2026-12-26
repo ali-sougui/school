@@ -127,6 +127,11 @@ classDiagram
   Un paiement est « annulé » s'il existe une annulation qui le désigne.
 - **`CompteurRecu`** : un compteur par établissement pour numéroter les reçus sans trou. C'est la seule
   table où une ligne est mise à jour pendant un paiement — et ce n'est pas la table des paiements.
+- **Packages** : `Etablissement` est dans `etablissement`, `Utilisateur` dans `securite`.
+  `Utilisateur` garde l'`etablissementId` (un nombre) plutôt qu'une relation JPA : le filtre par
+  établissement reste visible dans chaque requête (ADR 0005).
+- **Seule exception à R1** : la recherche d'un utilisateur par identifiant au moment de la connexion
+  n'est pas filtrée, puisque c'est elle qui donne l'établissement (D11 : identifiant unique global).
 - **Le solde n'est pas stocké** : il est toujours recalculé (R19). Pas de risque d'un solde stocké
   qui ne correspond plus aux paiements.
 
