@@ -12,7 +12,10 @@ chacun ne voit que ses propres données.
 - ✅ US4 : inscription, réinscription, liste par classe et recherche instantanée des élèves.
 - ✅ US5 : paiements (espèces, Mobile Money, virement) et annulations, solde par année.
 - ✅ US6 : reçu imprimable numéroté (montant en lettres, duplicata, mention ANNULÉ).
-- ✅ US7 : solde par élève, impayés par classe (imprimables), synthèse de l'année et tableau de bord. Avancement détaillé : [Suivi de la v1](https://github.com/ali-sougui/school/issues/11).
+- ✅ US7 : solde par élève, impayés par classe (imprimables), synthèse de l'année et tableau de bord.
+- ✅ Sécurité : changement de mot de passe, blocage 15 minutes après 5 essais ratés.
+
+**La v1 est complète** ; elle attend la relecture des pull requests et la démonstration à l'école pilote. Avancement détaillé : [Suivi de la v1](https://github.com/ali-sougui/school/issues/11).
 
 ## Prérequis
 - Java 21
@@ -48,8 +51,8 @@ docker-compose exec -T postgres psql -U school -d school \
   -c "UPDATE utilisateur SET actif = FALSE WHERE identifiant = 'secretariat.lycee-abc'"
 ```
 Le mot de passe est haché par PostgreSQL (BCrypt) avant d'être enregistré : il n'est jamais stocké en clair.
-Attention : il reste dans l'historique du terminal ; donnez un mot de passe provisoire et changez-le
-quand l'écran de changement de mot de passe existera.
+Attention : il reste dans l'historique du terminal. Donnez un mot de passe provisoire : l'administrateur
+le change lui-même en cliquant sur son nom en haut à droite (« Changer mon mot de passe »).
 
 Ensuite : http://localhost:8080 → page de connexion.
 

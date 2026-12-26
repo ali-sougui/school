@@ -12,4 +12,6 @@ public interface UtilisateurRepository extends JpaRepository<Utilisateur, Long> 
 	 */
 	Optional<Utilisateur> findByIdentifiant(String identifiant);
 
+	Optional<Utilisateur> findByEtablissementIdAndId(Long etablissementId, Long id);
+
 }

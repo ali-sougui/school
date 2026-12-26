@@ -19,7 +19,7 @@
 		<a th:href="@{/annees}">Années et classes</a>
 	</nav>
 	<span class="entete-droite">
-		<span th:text="${utilisateur.nomComplet}">Nom</span>
+		<a th:href="@{/mot-de-passe}" th:text="${utilisateur.nomComplet}" title="Changer mon mot de passe">Nom</a>
 		<form th:action="@{/deconnexion}" method="post" class="en-ligne">
 			<button type="submit" class="bouton-lien">Se déconnecter</button>
 		</form>

@@ -30,6 +30,10 @@ public class Utilisateur {
 		// pour JPA
 	}
 
+	void changerMotDePasse(String nouveauHache) {
+		this.motDePasseHache = nouveauHache;
+	}
+
 	public Long getId() {
 		return id;
 	}

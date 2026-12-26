@@ -6,6 +6,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ## [Non publié]
 
 ### Ajouté
+- **Sécurité du compte** : changement de mot de passe par l'administrateur, connexion bloquée 15 minutes
+  après 5 essais ratés.
 - **US7 Impayés** : liste imprimable des impayés par classe (du plus grand reste au plus petit, avec le
   téléphone du parent), synthèse de l'année par classe, chiffres clés sur l'accueil.
 - **US6 Reçu** : reçu imprimable après chaque encaissement, montant en chiffres et en lettres,
