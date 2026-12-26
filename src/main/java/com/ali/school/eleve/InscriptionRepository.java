@@ -3,13 +3,20 @@ package com.ali.school.eleve;
 import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
+import jakarta.persistence.LockModeType;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 
 /** Toutes les méthodes filtrent sur l'établissement (règle n°1). Ne pas utiliser findById/findAll. */
 public interface InscriptionRepository extends JpaRepository<Inscription, Long> {
 
 	Optional<Inscription> findByEtablissementIdAndId(Long etablissementId, Long id);
+
+	/** Verrouille la ligne jusqu'à la fin de la transaction (SELECT … FOR UPDATE). */
+	@Lock(LockModeType.PESSIMISTIC_WRITE)
+	@Query("select i from Inscription i where i.etablissementId = :etablissementId and i.id = :id")
+	Optional<Inscription> verrouiller(Long etablissementId, Long id);
 
 	Optional<Inscription> findByEtablissementIdAndEleveIdAndAnneeId(Long etablissementId, Long eleveId, Long anneeId);
 

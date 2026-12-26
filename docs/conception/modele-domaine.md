@@ -152,8 +152,14 @@ classDiagram
 - **La première année créée devient automatiquement l'année en cours** (évite un écran vide au démarrage).
 - **Seule exception à R1** : la recherche d'un utilisateur par identifiant au moment de la connexion
   n'est pas filtrée, puisque c'est elle qui donne l'établissement (D11 : identifiant unique global).
-- **Le solde n'est pas stocké** : il est toujours recalculé (R19). Pas de risque d'un solde stocké
-  qui ne correspond plus aux paiements.
+- **Le solde n'est pas stocké** : il est toujours recalculé (R19, `CalculSolde`, partie réservée relue par Ali).
+  Pas de risque d'un solde stocké qui ne correspond plus aux paiements.
+- **Trop-perçu** : si les frais baissent après des paiements (D4), le reste devient négatif ; la fiche affiche
+  « Trop-perçu ». Le remboursement n'est pas géré en v1 (hors périmètre : à décider si le cas arrive).
+- **Paiement d'une année passée** : permis (rattrapage d'arriérés) ; le paiement est rattaché à l'inscription
+  de l'année concernée.
+- **Encaissement concurrent** : l'inscription est verrouillée (`SELECT … FOR UPDATE`) pendant
+  l'encaissement : deux secrétaires ne peuvent pas dépasser à deux le reste à payer (R16).
 
 ## Règles métier (invariants)
 
@@ -172,7 +178,7 @@ classDiagram
 | R11 | Un paiement porte sur une inscription, a un montant > 0, un mode et une date. | entité + `NOT NULL` + `CHECK` |
 | R12 | Mobile Money : opérateur et référence obligatoires. Virement : référence obligatoire. Espèces : ni opérateur ni référence. | entité + `CHECK` |
 | R13 | La date d'un paiement n'est jamais dans le futur (fuseau `Africa/Ndjamena`). | service |
-| R14 | **Un paiement n'est jamais modifié ni supprimé.** | aucune méthode de modification ; droits SQL / trigger (ADR 0004) |
+| R14 | **Un paiement n'est jamais modifié ni supprimé.** | aucun setter, `@Immutable`, trigger PostgreSQL qui refuse UPDATE/DELETE (ADR 0004) |
 | R15 | Une annulation désigne un seul paiement, a un motif non vide, n'est elle-même jamais modifiée, supprimée ni annulée. Un paiement est annulé au plus une fois. | `UNIQUE(paiement_id)` + mêmes protections que R14 |
 | R16 | Un paiement ne peut pas dépasser le solde restant de l'inscription (D3). | service, dans la même transaction que l'enregistrement |
 | R17 | Le numéro de reçu est unique dans l'établissement, se suit sans trou, n'est jamais réutilisé (D5). | `Compteur` `RECU` verrouillé dans la transaction + `UNIQUE(etablissement_id, numero_recu)` |

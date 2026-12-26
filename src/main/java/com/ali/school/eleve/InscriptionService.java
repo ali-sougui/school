@@ -17,6 +17,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
@@ -102,6 +103,16 @@ public class InscriptionService {
 	@Transactional(readOnly = true)
 	public Inscription trouverInscription(Long etablissementId, Long inscriptionId) {
 		return inscriptions.findByEtablissementIdAndId(etablissementId, inscriptionId)
+			.orElseThrow(() -> new IntrouvableException("Inscription"));
+	}
+
+	/**
+	 * Verrouille l'inscription jusqu'à la fin de la transaction appelante (encaissement : R16, R17).
+	 * Doit être appelée dans une transaction existante, sinon le verrou ne servirait à rien.
+	 */
+	@Transactional(propagation = Propagation.MANDATORY)
+	public Inscription verrouillerInscription(Long etablissementId, Long inscriptionId) {
+		return inscriptions.verrouiller(etablissementId, inscriptionId)
 			.orElseThrow(() -> new IntrouvableException("Inscription"));
 	}
 

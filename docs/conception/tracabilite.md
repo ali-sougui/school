@@ -20,7 +20,7 @@
 | US2 | R1 isolation années / classes | `EtablissementCourant`, repositories, FK composites | `US1_unAdminDeANeVoitJamaisLesAnneesEtClassesDeB` | ✅ |
 | US3 | R7 montants entiers ≥ 0 | `FraisClasse`, `CHECK`, `Fcfa.parser` | `US3_unFraisNePeutPasEtreNegatif`, `US3_laBaseRefuseUnMontantNegatif`, `US3_unMontantInvalideAfficheUneErreur` | ✅ |
 | US3 | R8 frais modifiables | `FraisClasseService.fixer` | `US3_lesFraisPeuventEtreModifies` | ✅ |
-| US3 | R8 … et le solde suit | `CalculSolde` | `US7_modifierLesFraisChangeLeSolde` | ⏳ (US7) |
+| US3 | R8 … et le solde suit | `CalculSolde` | `US7_modifierLesFraisChangeLeSolde` | ✅ |
 | US3 | CA3.1 écran des frais, total dû | `FraisClasseController`, `detail.html` | `US3_lAdministrateurFixeLesFraisDUneClasse`, `US3_uneClasseSansFraisEstSignalee`, `US3_leTotalDuEstInscriptionPlusScolarite` | ✅ |
 | US3 | R1 isolation des frais | FK composite, `ClasseService.trouver` | `US1_unAdminDeBNePeutPasToucherAuxFraisDeA` | ✅ |
 | US4 | R9 matricule unique et automatique, sans trou | `Compteurs`, `InscriptionService` | `US4_chaqueNouvelEleveRecoitUnMatriculeUnique` | ✅ |
@@ -33,15 +33,17 @@
 | US4 | changement de classe, correction d'identité | `InscriptionService` | `US4_onPeutCorrigerLaClasseDansLaMemeAnnee`, `US4_lIdentiteDUnElevePeutEtreCorrigee` | ✅ |
 | US4 | CA4.5 liste alphabétique | `InscriptionRepository.elevesDeLaClasse` | `US4_laListeDUneClasseEstAlphabetique` | ✅ |
 | US4 | R1 isolation élèves | repositories, FK composites | `US1_unAdminDeBNeVoitNiNeModifieLesElevesDeA` | ✅ |
-| US5 | R11 montant > 0 | `Paiement` | `US5_unPaiementDoitAvoirUnMontantPositif` | ⏳ |
-| US5 | R12 champs selon le mode | `Paiement` | `US5_unPaiementMobileMoneyExigeOperateurEtReference` | ⏳ |
-| US5 | R13 pas de date future | `PaiementService` | `US5_unPaiementNePeutPasEtreDateDansLeFutur` | ⏳ |
-| US5 | R14 paiement immuable | `Paiement`, migration (trigger) | `US5_unPaiementNeSePeutPasEtreModifie`, `US5_unPaiementNeSePeutPasEtreSupprime` | ⏳ |
-| US5 | R15 annulation unique, motif obligatoire | `AnnulationPaiement` | `US5_unPaiementNeSAnnuleQuUneFois`, `US5_uneAnnulationExigeUnMotif` | ⏳ |
-| US5 | R16 pas de trop-perçu | `PaiementService` | `US5_unPaiementNePeutPasDepasserLeResteAPayer` | ⏳ |
-| US6 | R17 numéros sans trou ni doublon | `CompteurRecu`, `PaiementService` | `US6_lesNumerosDeRecuSeSuiventSansTrou`, `US6_deuxPaiementsSimultanesOntDesNumerosDifferents` | ⏳ |
+| US5 | R11 montant > 0 | `SaisiePaiement`, `CHECK` | `US5_unPaiementDoitAvoirUnMontantPositif` | ✅ |
+| US5 | R12 champs selon le mode | `SaisiePaiement`, `CHECK` | `US5_unPaiementMobileMoneyExigeOperateurEtReference`, `US5_lesChampsInutilesDuModeSontIgnores`, `US5_laBaseRefuseUnPaiementMobileMoneySansReference` | ✅ |
+| US5 | R13 pas de date future | `SaisiePaiement` | `US5_unPaiementNePeutPasEtreDateDansLeFutur` | ✅ |
+| US5 | R14 paiement immuable | `Paiement` (`@Immutable`), trigger V5 | `US5_unPaiementNeSePeutPasEtreModifie`, `US5_unPaiementNeSePeutPasEtreSupprime` | ✅ |
+| US5 | R15 annulation unique, motif obligatoire | `AnnulationPaiement`, `UNIQUE(paiement_id)`, trigger | `US5_unPaiementNSAnnuleQuUneFois`, `US5_uneAnnulationExigeUnMotif`, `US5_annulerUnPaiementNeLeModifiePasEtRendLeMontantDu` | ✅ |
+| US5 | R16 pas de trop-perçu | `PaiementService` (verrou inscription) | `US5_unPaiementNePeutPasDepasserLeResteAPayer`, `US5_deuxEncaissementsSimultanesNeDepassentPasLeResteAPayer` | ✅ |
+| US5 | CA5.1 écran d'encaissement | `PaiementController`, `fiche.html` | `US5_lAdministrateurEnregistreUnPaiementDepuisLEcran`, `US5_uneSaisieInvalideAfficheUneErreurSansRienEnregistrer` | ✅ |
+| US5 | R1 isolation paiements | FK composites, `trouverInscription` | `US1_unAdminDeBNePeutNiEncaisserNiAnnulerChezA` | ✅ |
+| US6 | R17 numéros sans trou ni doublon | `Compteurs`, `PaiementService` | `US6_lesNumerosDeRecuSeSuiventSansTrou`, `US6_deuxPaiementsSimultanesOntDesNumerosDifferents` | ✅ |
 | US6 | R18 reçu annulé marqué | template reçu | `US6_leRecuDUnPaiementAnnuleAfficheAnnule` | ⏳ |
-| US7 | R19 calcul du solde | **`CalculSolde` (Ali)** | `US7_soldeEgalFraisMoinsPaiementsNonAnnules` (proposé, à valider par Ali) | ⏳ |
+| US7 | R19 calcul du solde | **`CalculSolde` (partie réservée, relue par Ali)** | `US7_soldeEgalFraisMoinsPaiementsNonAnnules`, `US7_sansPaiementLeResteEstLeTotalDu`, `US7_uneClasseSansFraisDoitZero`, `US7_leSoldeNeMelangePasLesElevesNiLesEtablissements`, `US7_changerDeClasseAppliqueLesFraisDeLaNouvelleClasse` | ✅ |
 | US7 | CA7.3 impayés d'une classe | `ImpayesService` | `US7_lesImpayesListentLesSoldesPositifsDuPlusGrandAuPlusPetit` | ⏳ |
 
 ## Décisions liées
