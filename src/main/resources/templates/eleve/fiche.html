@@ -21,26 +21,50 @@
 		<a class="bouton-secondaire" th:href="@{/eleves/{id}/modifier(id=${eleve.id})}">Modifier la fiche</a>
 	</section>
 
-	<section class="bloc">
-		<h2>Scolarité</h2>
-		<table class="tableau" th:unless="${#lists.isEmpty(inscriptions)}">
-			<thead><tr><th>Année</th><th>Classe</th><th>Inscrit(e) le</th><th></th></tr></thead>
+	<!-- Une carte par année de scolarité : frais, paiements, encaissement. -->
+	<section class="bloc" th:each="i : ${inscriptions}"
+			 th:with="s=${soldes[i.inscriptionId]}, ps=${paiementsParInscription[i.inscriptionId]}">
+		<h2><span th:text="${i.annee}">2026-2027</span> — <span th:text="${i.classe}">CM2 A</span>
+			<span class="etiquette etiquette-ok" th:if="${i.anneeEnCours}">En cours</span></h2>
+		<p class="aide" th:text="'Inscrit(e) le ' + ${#temporals.format(i.dateInscription, 'dd/MM/yyyy')}">Inscrit(e) le</p>
+
+		<dl class="chiffres">
+			<div><dt>Total dû</dt><dd th:text="${@fcfa.format(s.totalDu)}">100 000 FCFA</dd></div>
+			<div><dt>Payé</dt><dd th:text="${@fcfa.format(s.totalPaye)}">60 000 FCFA</dd></div>
+			<div th:if="${s.reste() >= 0}" th:classappend="${s.reste() > 0} ? 'chiffre-alerte' : 'chiffre-ok'">
+				<dt>Reste à payer</dt><dd th:text="${@fcfa.format(s.reste())}">40 000 FCFA</dd></div>
+			<div th:if="${s.reste() < 0}" class="chiffre-alerte">
+				<dt>Trop-perçu</dt><dd th:text="${@fcfa.format(-s.reste())}">5 000 FCFA</dd></div>
+		</dl>
+		<p th:if="${s.totalDu == 0}" class="alerte alerte-info">Les frais de cette classe ne sont pas encore fixés.</p>
+
+		<h3 th:if="${ps}">Paiements</h3>
+		<table class="tableau" th:if="${ps}">
+			<thead><tr><th>Reçu n°</th><th>Date</th><th class="nombre">Montant</th><th>Mode</th><th>Saisi par</th><th>État</th><th></th></tr></thead>
 			<tbody>
-			<tr th:each="i : ${inscriptions}">
-				<td><span th:text="${i.annee}">2026-2027</span>
-					<span class="etiquette etiquette-ok" th:if="${i.anneeEnCours}">En cours</span></td>
-				<td th:text="${i.classe}">CM2 A</td>
-				<td th:text="${#temporals.format(i.dateInscription, 'dd/MM/yyyy')}">01/10/2026</td>
+			<tr th:each="p : ${ps}" th:classappend="${p.annule()} ? 'ligne-annulee'">
+				<td th:text="${@recus.format(p.numeroRecu)}">000001</td>
+				<td th:text="${#temporals.format(p.datePaiement, 'dd/MM/yyyy')}">01/10/2026</td>
+				<td class="nombre" th:text="${@fcfa.format(p.montant)}">50 000 FCFA</td>
+				<td><span th:text="${p.mode.libelle}">Mobile Money</span>
+					<span class="aide" th:if="${p.operateur}" th:text="${p.operateur.libelle}">Airtel Money</span>
+					<span class="aide" th:if="${p.reference}" th:text="'réf. ' + ${p.reference}">réf.</span></td>
+				<td th:text="${p.saisiPar}">Admin</td>
 				<td>
-					<details th:if="${i.anneeEnCours}">
-						<summary>Changer de classe</summary>
-						<form th:action="@{/inscriptions/{id}/classe(id=${i.inscriptionId})}" method="post" class="en-ligne">
-							<select name="classeId" aria-label="Nouvelle classe" required>
-								<option value="">— Choisir —</option>
-								<option th:each="c : ${classesAnneeEnCours}" th:unless="${c.id == i.classeId}"
-										th:value="${c.id}" th:text="${c.nom}">CM2 B</option>
-							</select>
-							<button type="submit" class="bouton-secondaire">Valider</button>
+					<span th:unless="${p.annule()}" class="etiquette etiquette-ok">Valide</span>
+					<span th:if="${p.annule()}" class="etiquette etiquette-alerte">Annulé</span>
+					<div th:if="${p.annule()}" class="aide"
+						 th:text="${p.motifAnnulation} + ' (' + ${p.annulePar} + ')'">motif</div>
+				</td>
+				<td class="actions-ligne">
+					<details th:unless="${p.annule()}">
+						<summary>Annuler</summary>
+						<form th:action="@{/paiements/{id}/annulation(id=${p.paiementId})}" method="post"
+							  onsubmit="return confirm('Annuler définitivement ce paiement ?');">
+							<label th:for="'motif-' + ${p.paiementId}">Motif (obligatoire)</label>
+							<input th:id="'motif-' + ${p.paiementId}" name="motif" maxlength="500" required
+								   placeholder="ex. erreur de montant">
+							<button type="submit" class="bouton-danger">Confirmer l'annulation</button>
 						</form>
 					</details>
 				</td>
@@ -48,9 +72,54 @@
 			</tbody>
 		</table>
 
-		<form th:if="${annee != null and !inscritCetteAnnee}" th:action="@{/eleves/{id}/inscriptions(id=${eleve.id})}"
-			  method="post" class="formulaire">
-			<h3>Réinscrire pour <span th:text="${annee.libelle}">2026-2027</span></h3>
+		<details th:if="${s.reste() > 0}" class="encaisser" th:open="${i.anneeEnCours}">
+			<summary>Enregistrer un paiement</summary>
+			<form th:action="@{/inscriptions/{id}/paiements(id=${i.inscriptionId})}" method="post" class="formulaire">
+				<label th:for="'montant-' + ${i.inscriptionId}">Montant (FCFA)</label>
+				<input th:id="'montant-' + ${i.inscriptionId}" name="montant" inputmode="numeric" required
+					   th:placeholder="'au plus ' + ${s.reste()}">
+
+				<fieldset class="choix">
+					<legend>Mode de paiement</legend>
+					<label th:each="m, etat : ${modes}">
+						<input type="radio" name="mode" th:value="${m}" th:checked="${etat.first}" required>
+						<span th:text="${m.libelle}">Espèces</span></label>
+				</fieldset>
+
+				<label th:for="'operateur-' + ${i.inscriptionId}">Opérateur (Mobile Money seulement)</label>
+				<select th:id="'operateur-' + ${i.inscriptionId}" name="operateur">
+					<option value="">—</option>
+					<option th:each="o : ${operateurs}" th:value="${o}" th:text="${o.libelle}">Airtel Money</option>
+				</select>
+
+				<label th:for="'reference-' + ${i.inscriptionId}">Référence (Mobile Money ou virement)</label>
+				<input th:id="'reference-' + ${i.inscriptionId}" name="reference" maxlength="100"
+					   placeholder="n° de transaction">
+
+				<label th:for="'date-' + ${i.inscriptionId}">Date du paiement</label>
+				<input th:id="'date-' + ${i.inscriptionId}" name="datePaiement" type="date" required
+					   th:value="${aujourdhui}" th:max="${aujourdhui}">
+
+				<button type="submit">Enregistrer le paiement</button>
+			</form>
+		</details>
+
+		<details th:if="${i.anneeEnCours}">
+			<summary>Changer de classe</summary>
+			<form th:action="@{/inscriptions/{id}/classe(id=${i.inscriptionId})}" method="post" class="en-ligne">
+				<select name="classeId" aria-label="Nouvelle classe" required>
+					<option value="">— Choisir —</option>
+					<option th:each="c : ${classesAnneeEnCours}" th:unless="${c.id == i.classeId}"
+							th:value="${c.id}" th:text="${c.nom}">CM2 B</option>
+				</select>
+				<button type="submit" class="bouton-secondaire">Valider</button>
+			</form>
+		</details>
+	</section>
+
+	<section class="bloc" th:if="${annee != null and !inscritCetteAnnee}">
+		<form th:action="@{/eleves/{id}/inscriptions(id=${eleve.id})}" method="post" class="formulaire">
+			<h2>Réinscrire pour <span th:text="${annee.libelle}">2026-2027</span></h2>
 			<label for="classeId">Classe</label>
 			<select id="classeId" name="classeId" required>
 				<option value="">— Choisir —</option>

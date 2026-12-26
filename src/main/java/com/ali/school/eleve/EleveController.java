@@ -5,8 +5,16 @@ import com.ali.school.anneescolaire.AnneeScolaireService;
 import com.ali.school.classe.Classe;
 import com.ali.school.classe.ClasseService;
 import com.ali.school.commun.RegleMetierException;
+import com.ali.school.paiement.CalculSolde;
+import com.ali.school.paiement.LignePaiement;
+import com.ali.school.paiement.ModePaiement;
+import com.ali.school.paiement.OperateurMobileMoney;
+import com.ali.school.paiement.PaiementService;
 import com.ali.school.securite.EtablissementCourant;
+import java.time.Clock;
+import java.time.LocalDate;
 import java.util.List;
+import java.util.stream.Collectors;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
@@ -26,14 +34,23 @@ class EleveController {
 
 	private final ClasseService classes;
 
+	private final PaiementService paiements;
+
+	private final CalculSolde calculSolde;
+
 	private final EtablissementCourant etablissement;
 
+	private final Clock horloge;
+
 	EleveController(InscriptionService service, AnneeScolaireService annees, ClasseService classes,
-			EtablissementCourant etablissement) {
+			PaiementService paiements, CalculSolde calculSolde, EtablissementCourant etablissement, Clock horloge) {
 		this.service = service;
 		this.annees = annees;
 		this.classes = classes;
+		this.paiements = paiements;
+		this.calculSolde = calculSolde;
 		this.etablissement = etablissement;
+		this.horloge = horloge;
 	}
 
 	/** Liste : classes de l'année en cours avec leurs effectifs, élèves d'une classe, recherche. */
@@ -116,6 +133,13 @@ class EleveController {
 		model.addAttribute("inscritCetteAnnee", inscriptions.stream().anyMatch(InscriptionDetail::anneeEnCours));
 		model.addAttribute("classesAnneeEnCours",
 				annee == null ? List.<Classe>of() : classes.lister(etablissementId, annee.getId()));
+		// US5 / US7 : soldes de chaque année et historique des paiements
+		model.addAttribute("soldes", calculSolde.soldesDeLEleve(etablissementId, id));
+		model.addAttribute("paiementsParInscription", paiements.paiementsDeLEleve(etablissementId, id).stream()
+			.collect(Collectors.groupingBy(LignePaiement::inscriptionId)));
+		model.addAttribute("modes", ModePaiement.values());
+		model.addAttribute("operateurs", OperateurMobileMoney.values());
+		model.addAttribute("aujourdhui", LocalDate.now(horloge));
 		return "eleve/fiche";
 	}
 

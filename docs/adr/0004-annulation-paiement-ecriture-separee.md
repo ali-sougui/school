@@ -25,5 +25,8 @@
 - (+) Historique complet et vérifiable : rien ne disparaît.
 - (+) La règle est garantie par la base, pas seulement par le code.
 - (−) Pour savoir si un paiement est valide, il faut regarder une deuxième table (simple jointure).
+- Limite : le trigger porte sur UPDATE et DELETE ligne à ligne ; `TRUNCATE` reste possible pour le
+  propriétaire de la base (utilisé par les tests pour repartir de zéro). En production, l'application doit
+  se connecter avec un utilisateur PostgreSQL qui n'est pas propriétaire des tables.
 - (−) Le trigger empêche aussi les corrections manuelles en base : une vraie erreur technique
   se corrigera par une migration documentée.

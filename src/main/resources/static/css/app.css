@@ -130,3 +130,17 @@ a.bouton-secondaire { display: inline-block; padding: .3rem .7rem; border-radius
 .identite dt { font-weight: 600; }
 .identite dd { margin: 0; }
 input[type="search"] { max-width: 28rem; }
+
+/* --- Paiements --- */
+.chiffres { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0; }
+.chiffres div { min-width: 10rem; padding: .6rem 1rem; background: var(--couleur-fond); border-radius: 6px; }
+.chiffres dt { font-size: .85rem; color: #5b6670; }
+.chiffres dd { margin: 0; font-size: 1.2rem; font-weight: 700; }
+.chiffre-alerte dd { color: var(--couleur-erreur); }
+.chiffre-ok dd { color: #1b6b35; }
+.ligne-annulee td { color: #8a949c; }
+.ligne-annulee td.nombre { text-decoration: line-through; }
+.encaisser { margin-top: 1rem; }
+details summary { cursor: pointer; color: var(--couleur-principale); font-weight: 600; margin-top: .5rem; }
+.bouton-danger { background: var(--couleur-erreur); }
+.actions-ligne { white-space: nowrap; }

@@ -6,6 +6,9 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ## [Non publié]
 
 ### Ajouté
+- **US5 Paiements** : encaissement depuis la fiche élève (espèces, Airtel Money / Moov Money, virement),
+  numéro de reçu automatique, annulation avec motif, total dû / payé / reste à payer par année.
+  Paiements et annulations impossibles à modifier ou supprimer, même en base.
 - **US4 Élèves** : inscription avec matricule automatique, fiche de l'élève, correction de l'identité,
   réinscription l'année suivante, changement de classe, liste par classe, recherche instantanée (htmx)
   sans tenir compte des accents ni des majuscules.
