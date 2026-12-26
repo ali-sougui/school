@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/mise-en-page :: head('Années scolaires')}"></head>
+<body>
+<header th:replace="~{fragments/mise-en-page :: entete}"></header>
+<main class="contenu">
+	<h1>Années scolaires</h1>
+	<div th:replace="~{fragments/mise-en-page :: messages}"></div>
+
+	<table class="tableau" th:unless="${#lists.isEmpty(annees)}">
+		<thead>
+		<tr><th>Année</th><th>Début</th><th>Fin</th><th>État</th><th></th></tr>
+		</thead>
+		<tbody>
+		<tr th:each="annee : ${annees}">
+			<td><a th:href="@{/annees/{id}(id=${annee.id})}" th:text="${annee.libelle}">2026-2027</a></td>
+			<td th:text="${#temporals.format(annee.dateDebut, 'dd/MM/yyyy')}">01/10/2026</td>
+			<td th:text="${#temporals.format(annee.dateFin, 'dd/MM/yyyy')}">30/06/2027</td>
+			<td><span class="etiquette etiquette-ok" th:if="${annee.enCours}">En cours</span></td>
+			<td>
+				<form th:unless="${annee.enCours}" th:action="@{/annees/{id}/en-cours(id=${annee.id})}" method="post">
+					<button type="submit" class="bouton-secondaire">Définir comme année en cours</button>
+				</form>
+			</td>
+		</tr>
+		</tbody>
+	</table>
+	<p th:if="${#lists.isEmpty(annees)}">Aucune année scolaire pour l'instant.</p>
+
+	<section class="bloc">
+		<h2>Nouvelle année scolaire</h2>
+		<form th:action="@{/annees}" method="post" class="formulaire">
+			<label for="libelle">Libellé</label>
+			<input id="libelle" name="libelle" placeholder="2026-2027" maxlength="20" required>
+			<label for="dateDebut">Date de début</label>
+			<input id="dateDebut" name="dateDebut" type="date" required>
+			<label for="dateFin">Date de fin</label>
+			<input id="dateFin" name="dateFin" type="date" required>
+			<button type="submit">Créer l'année</button>
+		</form>
+	</section>
+</main>
+</body>
+</html>

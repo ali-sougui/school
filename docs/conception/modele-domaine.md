@@ -1,7 +1,7 @@
 # Modèle du domaine — v1
 
-> Statut : **proposition, à valider par Ali**. Les choix marqués `Dx` sont des décisions
-> à confirmer (liste en bas de page et dans l'issue GitHub `décision`).
+> Statut : **appliqué**. Les choix `D1` à `D12` sont les propositions appliquées à la demande d'Ali
+> (« faites tout maintenant », 26/12/2026). Ils restent modifiables : voir la liste en bas de page.
 
 ## Diagramme de classes
 
@@ -130,6 +130,10 @@ classDiagram
 - **Packages** : `Etablissement` est dans `etablissement`, `Utilisateur` dans `securite`.
   `Utilisateur` garde l'`etablissementId` (un nombre) plutôt qu'une relation JPA : le filtre par
   établissement reste visible dans chaque requête (ADR 0005).
+- **Isolation aussi en base** : chaque table a une contrainte `UNIQUE (id, etablissement_id)` et les
+  liens entre tables sont des clés étrangères composites `(x_id, etablissement_id)`. La base refuse
+  donc de relier une classe de l'école A à une année de l'école B, même si le code se trompait.
+- **La première année créée devient automatiquement l'année en cours** (évite un écran vide au démarrage).
 - **Seule exception à R1** : la recherche d'un utilisateur par identifiant au moment de la connexion
   n'est pas filtrée, puisque c'est elle qui donne l'établissement (D11 : identifiant unique global).
 - **Le solde n'est pas stocké** : il est toujours recalculé (R19). Pas de risque d'un solde stocké
@@ -144,7 +148,7 @@ classDiagram
 | R3 | Une année scolaire finit après son début. | entité + contrainte `CHECK` |
 | R4 | Le libellé d'une année est unique dans l'établissement. | contrainte `UNIQUE(etablissement_id, libelle)` |
 | R5 | Au plus une année « en cours » par établissement. | index unique partiel `WHERE en_cours` |
-| R6 | Le nom d'une classe est unique dans son année. | `UNIQUE(annee_id, nom)` |
+| R6 | Le nom d'une classe est unique dans son année, sans tenir compte des majuscules. | index unique `(annee_id, lower(nom))` |
 | R7 | Les montants sont des entiers en FCFA (`long`), ≥ 0 pour les frais, > 0 pour un paiement. Jamais `double`/`float`. | type Java + `CHECK` |
 | R8 | Les frais d'une classe sont modifiables ; le solde des élèves suit le nouveau montant (D4). | calcul du solde à la demande |
 | R9 | Le matricule d'un élève est unique dans l'établissement et attribué automatiquement. | `UNIQUE(etablissement_id, matricule)` |
@@ -159,9 +163,10 @@ classDiagram
 | R18 | Un paiement annulé garde son reçu ; le reçu affiche « ANNULÉ ». | affichage |
 | R19 | **Solde d'une inscription = (frais d'inscription + frais de scolarité de la classe) − somme des paiements non annulés.** | calcul **réservé à Ali** |
 
-## Décisions à valider
+## Décisions (propositions appliquées le 26/12/2026)
 
-Chaque décision a une proposition. Si tu es d'accord avec tout, un « OK pour tout » suffit.
+Toutes les propositions ci-dessous sont appliquées. Pour en changer une, il suffit de le dire : la conception, le code
+et les tests seront modifiés ensemble.
 
 | # | Question | Proposition |
 |---|----------|-------------|
@@ -176,3 +181,4 @@ Chaque décision a une proposition. Si tu es d'accord avec tout, un « OK pour t
 | D9 | Qu'est-ce qu'un « impayé » ? | Un élève de l'année en cours dont le solde est > 0 (pas de notion de retard sans échéancier). |
 | D10 | Un paiement est-il affecté à « inscription » ou à « scolarité » ? | Non : il réduit le total dû de l'inscription. |
 | D11 | L'identifiant de connexion | Unique dans toute l'application (ex. `secretariat.lycee-abc`), pour savoir à quel établissement appartient l'utilisateur dès la connexion. |
+| D12 | Qui écrit `EtablissementCourant` (partie réservée) ? | Écrit dans US2, marqué `PARTIE RÉSERVÉE À ALI`, relecture obligatoire avant fusion. |

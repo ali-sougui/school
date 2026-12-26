@@ -12,10 +12,12 @@
 | US1 | CA1.4 pages protégées | `SecuriteConfig` | `US1_unePageProtegeeRedirigeVersLaConnexion`, `US1_laPageDeConnexionEstAccessibleSansEtreConnecte` | ✅ |
 | US1 | R1 / CA1.5 isolation A ≠ B | `UtilisateurConnecte` (établissement lu en base) ; **filtre d'Ali** + repositories pour les US suivantes | `US1_unAdminDeANeVoitJamaisLesDonneesDeB` (accueil) ; un test par écran à chaque US | ✅ accueil · ⏳ autres écrans |
 | US1 | R2 mot de passe haché (BCrypt, préfixe `{bcrypt}`) | `SecuriteConfig.passwordEncoder`, `scripts/creer-*.sql` | `US1_leMotDePasseEstStockeHache` | ✅ |
-| US2 | R3 fin après début | `AnneeScolaire` | `US2_uneAnneeDoitFinirApresSonDebut` | ⏳ |
-| US2 | R4 libellé unique | `AnneeScolaire`, migration | `US2_deuxAnneesNePeuventPasAvoirLeMemeLibelle` | ⏳ |
-| US2 | R5 une seule année en cours | `AnneeScolaireService`, index partiel | `US2_uneSeuleAnneeEnCoursParEtablissement` | ⏳ |
-| US2 | R6 nom de classe unique dans l'année | `Classe`, migration | `US2_deuxClassesDeLaMemeAnneeNePeuventPasAvoirLeMemeNom` | ⏳ |
+| US2 | R3 fin après début | `AnneeScolaire`, `CHECK` | `US2_uneAnneeDoitFinirApresSonDebut`, `US2_uneAnneeAvecDatesIncoherentesAfficheUneErreur` | ✅ |
+| US2 | R4 libellé unique | `AnneeScolaireService`, `UNIQUE` | `US2_deuxAnneesNePeuventPasAvoirLeMemeLibelle` | ✅ |
+| US2 | R5 une seule année en cours | `AnneeScolaireService`, index partiel | `US2_uneSeuleAnneeEnCoursParEtablissement`, `US2_redefinirLAnneeDejaEnCoursLaLaisseEnCours` | ✅ |
+| US2 | R6 nom de classe unique dans l'année | `ClasseService`, index `lower(nom)` | `US2_deuxClassesDeLaMemeAnneeNePeuventPasAvoirLeMemeNom` | ✅ |
+| US2 | CA2.1 / CA2.4 écrans années et classes | `AnneeScolaireController`, `ClasseController` | `US2_lAdministrateurCreeUneAnneeDepuisLEcran`, `US2_lAdministrateurCreeUneClasseDepuisLEcran` | ✅ |
+| US2 | R1 isolation années / classes | `EtablissementCourant`, repositories, FK composites | `US1_unAdminDeANeVoitJamaisLesAnneesEtClassesDeB` | ✅ |
 | US3 | R7 montants entiers ≥ 0 | `FraisClasse` | `US3_unFraisNePeutPasEtreNegatif` | ⏳ |
 | US3 | R8 frais modifiables, solde suit | `FraisClasseService` | `US3_modifierLesFraisChangeLeSolde` | ⏳ |
 | US4 | R9 matricule unique et automatique | `InscriptionService` | `US4_chaqueNouvelEleveRecoitUnMatriculeUnique` | ⏳ |
@@ -34,5 +36,4 @@
 | US7 | CA7.3 impayés d'une classe | `ImpayesService` | `US7_lesImpayesListentLesSoldesPositifsDuPlusGrandAuPlusPetit` | ⏳ |
 
 ## Décisions liées
-Les choix `D1` à `D11` de [`modele-domaine.md`](modele-domaine.md) attendent la validation d'Ali
-(issue GitHub avec l'étiquette `décision`).
+Les choix `D1` à `D12` de [`modele-domaine.md`](modele-domaine.md) sont appliqués (26/12/2026).

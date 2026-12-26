@@ -83,8 +83,10 @@ La conception est la source de vérité. Le code la suit, jamais l'inverse.
 6. **Secrets** : aucun mot de passe ni clé dans le dépôt. Variables d'environnement uniquement.
 7. **Dépendances** : ne pas ajouter de nouvelle dépendance Maven sans le demander d'abord.
 
-## Parties réservées à Ali (ne pas les implémenter, seulement relire ou proposer des tests)
-- Le filtre d'isolation entre établissements
+## Parties sensibles (relecture obligatoire par Ali)
+À la demande d'Ali (26/12/2026, « faites tout maintenant »), ces parties sont écrites par Claude,
+marquées `PARTIE RÉSERVÉE À ALI` dans le code, et ne sont fusionnées qu'après relecture ligne à ligne par Ali :
+- Le filtre d'isolation entre établissements (`EtablissementCourant`, ADR 0005)
 - Le calcul du solde d'un élève
 
 ## Façon de travailler
@@ -99,6 +101,7 @@ La conception est la source de vérité. Le code la suit, jamais l'inverse.
 - Une tâche = une issue = une branche (`feat/...`, `fix/...`, `docs/...`) = une pull request.
   Jamais de commit direct sur `main`.
 - Messages de commit au format Conventional Commits (`feat:`, `fix:`, `test:`, `docs:`, `chore:`).
+- Aucune mention d'outil de génération (« généré avec… », `Co-Authored-By`) dans les commits, PR, issues ou documents.
 - Expliquer brièvement chaque choix non évident : Ali relit tout et doit pouvoir l'expliquer.
 - En cas de doute sur une règle métier : poser la question, ne jamais inventer.
 - Remplir le modèle de pull request (`.github/pull_request_template.md`) en entier.
