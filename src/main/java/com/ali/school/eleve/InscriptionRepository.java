@@ -21,7 +21,7 @@ public interface InscriptionRepository extends JpaRepository<Inscription, Long> 
 	Optional<Inscription> findByEtablissementIdAndEleveIdAndAnneeId(Long etablissementId, Long eleveId, Long anneeId);
 
 	@Query("""
-			select new com.ali.school.eleve.LigneEleve(e.id, e.matricule, e.nom, e.prenom, e.sexe, i.id)
+			select new com.ali.school.eleve.LigneEleve(e.id, e.matricule, e.nom, e.prenom, e.sexe, e.telephoneTuteur, i.id)
 			from Inscription i join Eleve e on e.id = i.eleveId and e.etablissementId = i.etablissementId
 			where i.etablissementId = :etablissementId and i.classeId = :classeId
 			order by e.nom, e.prenom

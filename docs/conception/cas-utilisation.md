@@ -95,4 +95,5 @@ L'administrateur saisit son identifiant et son mot de passe et arrive sur l'accu
 ### US7 — Solde et impayés
 - CA7.1 Le solde d'un élève pour une année = frais de sa classe (inscription + scolarité) − somme de ses paiements non annulés (R19, calcul réservé à Ali).
 - CA7.2 La fiche de l'élève montre le total dû, le total payé, le solde et l'historique des paiements (avec les annulations).
-- CA7.3 La page « impayés » d'une classe liste les élèves dont le solde est > 0, avec le montant restant, triés du plus grand au plus petit, et le total de la classe (D9).
+- CA7.3 La page « impayés » d'une classe liste les élèves dont le solde est > 0, avec le montant restant et le téléphone du parent, triés du plus grand au plus petit, et le total de la classe (D9). Elle s'imprime.
+- CA7.4 Une synthèse de l'année donne, par classe : effectif, total attendu, encaissé, reste à recouvrer, nombre d'élèves avec impayé. L'accueil en affiche les totaux.

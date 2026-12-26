@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/mise-en-page :: head('Impayés ' + ${classe.nom})}"></head>
+<body>
+<header th:replace="~{fragments/mise-en-page :: entete}"></header>
+<main class="contenu">
+	<p class="ne-pas-imprimer"><a th:href="@{/impayes(anneeId=${annee.id})}">← Impayés de l'année</a></p>
+	<h1>Impayés — <span th:text="${classe.nom}">CM2 A</span>
+		<small class="aide" th:text="${annee.libelle}">2026-2027</small></h1>
+	<p class="ne-pas-imprimer"><button type="button" onclick="window.print()">Imprimer la liste</button></p>
+
+	<table class="tableau" th:unless="${#lists.isEmpty(lignes)}">
+		<thead>
+		<tr><th>#</th><th>Matricule</th><th>Nom</th><th>Prénom</th><th>Téléphone parent</th>
+			<th class="nombre">Total dû</th><th class="nombre">Payé</th><th class="nombre">Reste à payer</th></tr>
+		</thead>
+		<tbody>
+		<tr th:each="l, etat : ${lignes}">
+			<td th:text="${etat.count}">1</td>
+			<td th:text="${l.matricule}">2026-0001</td>
+			<td><a th:href="@{/eleves/{id}(id=${l.eleveId})}" th:text="${l.nom}">ABAKAR</a></td>
+			<td th:text="${l.prenom}">Fatimé</td>
+			<td th:text="${l.telephoneTuteur} ?: '—'">66 12 34 56</td>
+			<td class="nombre" th:text="${@fcfa.format(l.solde.totalDu)}">100 000 FCFA</td>
+			<td class="nombre" th:text="${@fcfa.format(l.solde.totalPaye)}">60 000 FCFA</td>
+			<td class="nombre"><strong th:text="${@fcfa.format(l.solde.reste())}">40 000 FCFA</strong></td>
+		</tr>
+		</tbody>
+		<tfoot>
+		<tr><td colspan="7">Total à recouvrer (<span th:text="${#lists.size(lignes)}">1</span> élève(s))</td>
+			<td class="nombre" th:text="${@fcfa.format(totalReste)}">40 000 FCFA</td></tr>
+		</tfoot>
+	</table>
+	<p th:if="${#lists.isEmpty(lignes)}" class="alerte alerte-succes">Aucun impayé : tous les élèves de la classe sont à jour.</p>
+</main>
+</body>
+</html>

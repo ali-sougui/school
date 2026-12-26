@@ -6,6 +6,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ## [Non publié]
 
 ### Ajouté
+- **US7 Impayés** : liste imprimable des impayés par classe (du plus grand reste au plus petit, avec le
+  téléphone du parent), synthèse de l'année par classe, chiffres clés sur l'accueil.
 - **US6 Reçu** : reçu imprimable après chaque encaissement, montant en chiffres et en lettres,
   reste à payer, « DUPLICATA » à la réimpression, tampon « ANNULÉ » pour un paiement annulé.
 - **US5 Paiements** : encaissement depuis la fiche élève (espèces, Airtel Money / Moov Money, virement),

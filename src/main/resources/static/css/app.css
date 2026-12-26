@@ -185,3 +185,5 @@ details summary { cursor: pointer; color: var(--couleur-principale); font-weight
 	.contenu { padding: 0; }
 	.recu { margin: 0 auto; border-width: 1px; }
 }
+.chiffre-alerte dd a { color: inherit; }
+@media print { .tableau { font-size: .85rem; } }
