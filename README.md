@@ -8,7 +8,8 @@ chacun ne voit que ses propres données.
 ## État actuel
 - ✅ US1 : connexion d'un administrateur à son établissement.
 - ✅ US2 : années scolaires et classes.
-- ⏳ US3 à US7 : en cours. Avancement détaillé : [Suivi de la v1](https://github.com/ali-sougui/school/issues/11).
+- ✅ US3 : frais par classe.
+- ⏳ US4 à US7 : en cours. Avancement détaillé : [Suivi de la v1](https://github.com/ali-sougui/school/issues/11).
 
 ## Prérequis
 - Java 21

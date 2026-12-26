@@ -1,9 +1,12 @@
 package com.ali.school.anneescolaire;
 
 import com.ali.school.classe.ClasseService;
+import com.ali.school.classe.Classe;
 import com.ali.school.commun.RegleMetierException;
+import com.ali.school.frais.FraisClasseService;
 import com.ali.school.securite.EtablissementCourant;
 import java.time.LocalDate;
+import java.util.List;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -20,11 +23,15 @@ class AnneeScolaireController {
 
 	private final ClasseService classes;
 
+	private final FraisClasseService frais;
+
 	private final EtablissementCourant etablissement;
 
-	AnneeScolaireController(AnneeScolaireService service, ClasseService classes, EtablissementCourant etablissement) {
+	AnneeScolaireController(AnneeScolaireService service, ClasseService classes, FraisClasseService frais,
+			EtablissementCourant etablissement) {
 		this.service = service;
 		this.classes = classes;
+		this.frais = frais;
 		this.etablissement = etablissement;
 	}
 
@@ -54,7 +61,10 @@ class AnneeScolaireController {
 	String detail(@PathVariable Long id, Model model) {
 		Long etablissementId = etablissement.id();
 		model.addAttribute("annee", service.trouver(etablissementId, id));
-		model.addAttribute("classes", classes.lister(etablissementId, id));
+		List<Classe> classesDeLAnnee = classes.lister(etablissementId, id);
+		model.addAttribute("classes", classesDeLAnnee);
+		model.addAttribute("frais",
+				frais.fraisDesClasses(etablissementId, classesDeLAnnee.stream().map(Classe::getId).toList()));
 		return "anneescolaire/detail";
 	}
 

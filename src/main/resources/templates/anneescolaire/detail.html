@@ -12,11 +12,27 @@
 	<h2>Classes</h2>
 	<table class="tableau" th:unless="${#lists.isEmpty(classes)}">
 		<thead>
-		<tr><th>Classe</th></tr>
+		<tr><th>Classe</th><th class="nombre">Inscription</th><th class="nombre">Scolarité (année)</th>
+			<th class="nombre">Total dû</th><th>Modifier les frais (FCFA)</th></tr>
 		</thead>
 		<tbody>
-		<tr th:each="classe : ${classes}">
+		<tr th:each="classe : ${classes}" th:with="f=${frais[classe.id]}">
 			<td th:text="${classe.nom}">CM2 A</td>
+			<td class="nombre" th:text="${f != null} ? ${@fcfa.format(f.montantInscription)} : '—'">10 000 FCFA</td>
+			<td class="nombre" th:text="${f != null} ? ${@fcfa.format(f.montantScolarite)} : '—'">90 000 FCFA</td>
+			<td class="nombre">
+				<strong th:if="${f != null}" th:text="${@fcfa.format(f.total())}">100 000 FCFA</strong>
+				<span th:unless="${f != null}" class="etiquette etiquette-alerte">Frais non fixés</span>
+			</td>
+			<td>
+				<form th:action="@{/classes/{id}/frais(id=${classe.id})}" method="post" class="frais-en-ligne">
+					<input name="montantInscription" inputmode="numeric" aria-label="Frais d'inscription"
+						   placeholder="Inscription" th:value="${f != null} ? ${f.montantInscription} : ''" required>
+					<input name="montantScolarite" inputmode="numeric" aria-label="Frais de scolarité"
+						   placeholder="Scolarité" th:value="${f != null} ? ${f.montantScolarite} : ''" required>
+					<button type="submit" class="bouton-secondaire">Enregistrer</button>
+				</form>
+			</td>
 		</tr>
 		</tbody>
 	</table>

@@ -6,6 +6,7 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ## [Non publié]
 
 ### Ajouté
+- **US3 Frais par classe** : frais d'inscription et de scolarité par classe, total dû, saisie « 100 000 » acceptée.
 - **US2 Années scolaires et classes** : création des années, choix de l'année en cours, création des classes.
   Menu commun à toutes les pages.
 - **US1 Connexion** : page de connexion, accueil de l'établissement, déconnexion. Un message unique

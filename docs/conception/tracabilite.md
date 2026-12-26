@@ -18,8 +18,11 @@
 | US2 | R6 nom de classe unique dans l'année | `ClasseService`, index `lower(nom)` | `US2_deuxClassesDeLaMemeAnneeNePeuventPasAvoirLeMemeNom` | ✅ |
 | US2 | CA2.1 / CA2.4 écrans années et classes | `AnneeScolaireController`, `ClasseController` | `US2_lAdministrateurCreeUneAnneeDepuisLEcran`, `US2_lAdministrateurCreeUneClasseDepuisLEcran` | ✅ |
 | US2 | R1 isolation années / classes | `EtablissementCourant`, repositories, FK composites | `US1_unAdminDeANeVoitJamaisLesAnneesEtClassesDeB` | ✅ |
-| US3 | R7 montants entiers ≥ 0 | `FraisClasse` | `US3_unFraisNePeutPasEtreNegatif` | ⏳ |
-| US3 | R8 frais modifiables, solde suit | `FraisClasseService` | `US3_modifierLesFraisChangeLeSolde` | ⏳ |
+| US3 | R7 montants entiers ≥ 0 | `FraisClasse`, `CHECK`, `Fcfa.parser` | `US3_unFraisNePeutPasEtreNegatif`, `US3_laBaseRefuseUnMontantNegatif`, `US3_unMontantInvalideAfficheUneErreur` | ✅ |
+| US3 | R8 frais modifiables | `FraisClasseService.fixer` | `US3_lesFraisPeuventEtreModifies` | ✅ |
+| US3 | R8 … et le solde suit | `CalculSolde` | `US7_modifierLesFraisChangeLeSolde` | ⏳ (US7) |
+| US3 | CA3.1 écran des frais, total dû | `FraisClasseController`, `detail.html` | `US3_lAdministrateurFixeLesFraisDUneClasse`, `US3_uneClasseSansFraisEstSignalee`, `US3_leTotalDuEstInscriptionPlusScolarite` | ✅ |
+| US3 | R1 isolation des frais | FK composite, `ClasseService.trouver` | `US1_unAdminDeBNePeutPasToucherAuxFraisDeA` | ✅ |
 | US4 | R9 matricule unique et automatique | `InscriptionService` | `US4_chaqueNouvelEleveRecoitUnMatriculeUnique` | ⏳ |
 | US4 | R10 une inscription par année | `Inscription`, migration | `US4_unEleveNePeutPasEtreInscritDeuxFoisLaMemeAnnee` | ⏳ |
 | US4 | CA4.3 réinscription | `InscriptionService` | `US4_unEleveConnuSeReinscritSansRessaisie` | ⏳ |
