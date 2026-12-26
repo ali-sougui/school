@@ -7,12 +7,14 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title th:text="${titre} + ' — ' + ${utilisateur.nomEtablissement}">Gestion scolaire</title>
 	<link rel="stylesheet" th:href="@{/css/app.css}">
+	<script th:src="@{/js/htmx.min.js}" defer></script>
 </head>
 
 <body>
 <header th:fragment="entete" class="entete">
 	<a th:href="@{/}" class="entete-ecole" th:text="${utilisateur.nomEtablissement}">Établissement</a>
 	<nav class="menu">
+		<a th:href="@{/eleves}">Élèves</a>
 		<a th:href="@{/annees}">Années et classes</a>
 	</nav>
 	<span class="entete-droite">

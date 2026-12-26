@@ -9,7 +9,11 @@
 
 	<section class="bloc" th:if="${anneeEnCours}">
 		<p>Année scolaire en cours : <strong th:text="${anneeEnCours.libelle}">2026-2027</strong></p>
-		<p><a th:href="@{/annees/{id}(id=${anneeEnCours.id})}">Voir les classes de l'année</a></p>
+		<p class="actions">
+			<a class="bouton" th:href="@{/eleves/nouveau}">Inscrire un élève</a>
+			<a class="bouton bouton-clair" th:href="@{/eleves}">Chercher un élève</a>
+			<a class="bouton bouton-clair" th:href="@{/annees/{id}(id=${anneeEnCours.id})}">Classes et frais</a>
+		</p>
 	</section>
 	<section class="bloc alerte alerte-info" th:unless="${anneeEnCours}">
 		<p>Aucune année scolaire en cours. Commencez par

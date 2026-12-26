@@ -20,8 +20,7 @@ sequenceDiagram
     alt montant > solde restant (R16)
         P-->>C: erreur « le montant dépasse le reste à payer »
     else OK
-        P->>DB: SELECT compteur_recu ... FOR UPDATE
-        P->>DB: UPDATE compteur_recu SET dernier_numero = dernier_numero + 1
+        P->>DB: INSERT compteur RECU ... ON CONFLICT DO UPDATE +1 RETURNING (ligne verrouillée)
         P->>DB: INSERT paiement (numero_recu = nouveau numéro)
         Note over P,DB: fin de transaction (commit)
         P-->>C: paiement enregistré
@@ -30,5 +29,5 @@ sequenceDiagram
 ```
 
 **Pourquoi le verrou** : deux secrétaires qui encaissent en même temps ne doivent ni obtenir le même
-numéro de reçu (R17), ni dépasser à deux le reste à payer (R16). Le `FOR UPDATE` les fait passer
-l'une après l'autre. Si la transaction échoue, le compteur revient en arrière : pas de trou.
+numéro de reçu (R17), ni dépasser à deux le reste à payer (R16). Le verrou sur l'inscription et
+celui sur la ligne du compteur les font passer l'une après l'autre. Si la transaction échoue, le compteur revient en arrière : pas de trou.

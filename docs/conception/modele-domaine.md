@@ -59,7 +59,9 @@ classDiagram
 
     class Inscription {
         Long id
+        Long anneeId
         LocalDate dateInscription
+        changerDeClasse(classeId)
     }
 
     class Paiement {
@@ -79,7 +81,8 @@ classDiagram
         Instant annuleLe
     }
 
-    class CompteurRecu {
+    class Compteur {
+        String nom
         long dernierNumero
     }
 
@@ -105,7 +108,7 @@ classDiagram
     Etablissement "1" --> "*" Utilisateur
     Etablissement "1" --> "*" AnneeScolaire
     Etablissement "1" --> "*" Eleve
-    Etablissement "1" --> "1" CompteurRecu
+    Etablissement "1" --> "*" Compteur : MATRICULE, RECU
     AnneeScolaire "1" --> "*" Classe
     Classe "1" --> "0..1" FraisClasse
     Eleve "1" --> "*" Inscription
@@ -125,8 +128,19 @@ classDiagram
   une classe avant d'en connaître les tarifs. Une classe sans frais a un total dû de 0.
 - **`AnnulationPaiement` est une classe à part** (ADR 0004) : annuler n'écrit jamais dans `Paiement`.
   Un paiement est « annulé » s'il existe une annulation qui le désigne.
-- **`CompteurRecu`** : un compteur par établissement pour numéroter les reçus sans trou. C'est la seule
-  table où une ligne est mise à jour pendant un paiement — et ce n'est pas la table des paiements.
+- **`Compteur`** : des compteurs par établissement (`MATRICULE`, `RECU`) pour numéroter sans trou.
+  Une seule requête atomique (`INSERT … ON CONFLICT DO UPDATE … RETURNING`) verrouille la ligne jusqu'à la
+  fin de la transaction : jamais deux fois le même numéro, et si la transaction échoue le numéro n'est pas
+  consommé. C'est la seule table où une ligne est mise à jour pendant un paiement — et ce n'est pas la table
+  des paiements.
+- **Matricule** : `AAAA-NNNN` = année de début de l'année scolaire d'inscription + numéro du compteur de
+  l'établissement, qui ne repart jamais à zéro (ex. `2026-0001`, puis `2027-0153`). Il ne change jamais.
+- **`Inscription.anneeId`** : copie de l'année de la classe, vérifiée en base par une clé étrangère
+  `(classe_id, annee_id)`. Elle permet la contrainte R10 `UNIQUE (eleve_id, annee_id)`.
+- **Changer de classe** dans la même année est permis (correction d'erreur) ; le total dû devient celui
+  de la nouvelle classe. Changer d'année demande une réinscription.
+- **Recherche** : `Eleve` garde une colonne technique `recherche` (« nom prénom matricule » en minuscules,
+  sans accents), recalculée à chaque modification de l'identité.
 - **Packages** : `Etablissement` est dans `etablissement`, `Utilisateur` dans `securite`.
   `Utilisateur` garde l'`etablissementId` (un nombre) plutôt qu'une relation JPA : le filtre par
   établissement reste visible dans chaque requête (ADR 0005).
@@ -153,7 +167,7 @@ classDiagram
 | R6 | Le nom d'une classe est unique dans son année, sans tenir compte des majuscules. | index unique `(annee_id, lower(nom))` |
 | R7 | Les montants sont des entiers en FCFA (`long`), ≥ 0 pour les frais, > 0 pour un paiement. Jamais `double`/`float`. | type Java + `CHECK` |
 | R8 | Les frais d'une classe sont modifiables ; le solde des élèves suit le nouveau montant (D4). | calcul du solde à la demande |
-| R9 | Le matricule d'un élève est unique dans l'établissement et attribué automatiquement. | `UNIQUE(etablissement_id, matricule)` |
+| R9 | Le matricule d'un élève est unique dans l'établissement, attribué automatiquement (`AAAA-NNNN`) et ne change jamais. | `Compteur` + `UNIQUE(etablissement_id, matricule)` |
 | R10 | Un élève a au plus une inscription par année scolaire. | `UNIQUE(eleve_id, annee_id)` sur `inscription` |
 | R11 | Un paiement porte sur une inscription, a un montant > 0, un mode et une date. | entité + `NOT NULL` + `CHECK` |
 | R12 | Mobile Money : opérateur et référence obligatoires. Virement : référence obligatoire. Espèces : ni opérateur ni référence. | entité + `CHECK` |
@@ -161,7 +175,7 @@ classDiagram
 | R14 | **Un paiement n'est jamais modifié ni supprimé.** | aucune méthode de modification ; droits SQL / trigger (ADR 0004) |
 | R15 | Une annulation désigne un seul paiement, a un motif non vide, n'est elle-même jamais modifiée, supprimée ni annulée. Un paiement est annulé au plus une fois. | `UNIQUE(paiement_id)` + mêmes protections que R14 |
 | R16 | Un paiement ne peut pas dépasser le solde restant de l'inscription (D3). | service, dans la même transaction que l'enregistrement |
-| R17 | Le numéro de reçu est unique dans l'établissement, se suit sans trou, n'est jamais réutilisé (D5). | `CompteurRecu` verrouillé dans la transaction + `UNIQUE(etablissement_id, numero_recu)` |
+| R17 | Le numéro de reçu est unique dans l'établissement, se suit sans trou, n'est jamais réutilisé (D5). | `Compteur` `RECU` verrouillé dans la transaction + `UNIQUE(etablissement_id, numero_recu)` |
 | R18 | Un paiement annulé garde son reçu ; le reçu affiche « ANNULÉ ». | affichage |
 | R19 | **Solde d'une inscription = (frais d'inscription + frais de scolarité de la classe) − somme des paiements non annulés.** | calcul **réservé à Ali** |
 

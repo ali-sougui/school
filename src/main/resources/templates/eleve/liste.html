@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/mise-en-page :: head('Élèves')}"></head>
+<body>
+<header th:replace="~{fragments/mise-en-page :: entete}"></header>
+<main class="contenu">
+	<h1>Élèves</h1>
+	<div th:replace="~{fragments/mise-en-page :: messages}"></div>
+	<p class="actions"><a class="bouton" th:href="@{/eleves/nouveau}">Inscrire un nouvel élève</a></p>
+
+	<section class="bloc">
+		<h2>Rechercher</h2>
+		<form th:action="@{/eleves}" method="get" role="search">
+			<label for="q">Nom, prénom ou matricule</label>
+			<!-- htmx : la recherche se lance pendant la frappe ; sans JavaScript, le bouton suffit. -->
+			<input id="q" name="q" type="search" th:value="${q}" autocomplete="off" placeholder="ex. Abakar, fatime, 2026-0012"
+				   th:attr="hx-get=@{/eleves/recherche}" hx-trigger="input changed delay:300ms, search"
+				   hx-target="#resultats" hx-swap="outerHTML">
+			<button type="submit" class="bouton-secondaire">Chercher</button>
+		</form>
+
+		<div id="resultats" th:fragment="resultats">
+			<table class="tableau" th:unless="${#lists.isEmpty(resultats)}">
+				<thead><tr><th>Matricule</th><th>Nom</th><th>Prénom</th><th>Classe cette année</th></tr></thead>
+				<tbody>
+				<tr th:each="e : ${resultats}">
+					<td th:text="${e.matricule}">2026-0001</td>
+					<td><a th:href="@{/eleves/{id}(id=${e.id})}" th:text="${e.nom}">ABAKAR</a></td>
+					<td th:text="${e.prenom}">Fatimé</td>
+					<td th:text="${classesActuelles[e.id]} ?: 'Non inscrit(e)'">CM2 A</td>
+				</tr>
+				</tbody>
+			</table>
+			<p th:if="${q != null and !#strings.isEmpty(q) and #lists.isEmpty(resultats)}">Aucun élève trouvé.</p>
+			<p th:if="${#lists.size(resultats) == 50}" class="aide">Seuls les 50 premiers résultats sont affichés : précisez la recherche.</p>
+		</div>
+	</section>
+
+	<section class="bloc" th:if="${annee}">
+		<h2>Classes de l'année <span th:text="${annee.libelle}">2026-2027</span></h2>
+		<p th:if="${#lists.isEmpty(classes)}">Aucune classe. <a th:href="@{/annees/{id}(id=${annee.id})}">Créer les classes</a>.</p>
+		<ul class="liste-classes">
+			<li th:each="c : ${classes}">
+				<a th:href="@{/eleves(classeId=${c.id})}" th:text="${c.nom}"
+				   th:classappend="${classe != null and classe.id == c.id} ? 'actif'">CM2 A</a>
+				<span class="aide" th:text="'(' + (${effectifs[c.id]} ?: 0) + ')'">(32)</span>
+			</li>
+		</ul>
+	</section>
+	<p th:unless="${annee}" class="alerte alerte-info">Aucune année scolaire en cours.
+		<a th:href="@{/annees}">Créer ou choisir l'année</a>.</p>
+
+	<section class="bloc" th:if="${classe}">
+		<h2>Élèves de <span th:text="${classe.nom}">CM2 A</span> (<span th:text="${#lists.size(eleves)}">0</span>)</h2>
+		<p class="actions">
+			<a class="bouton-secondaire" th:href="@{/eleves/nouveau(classeId=${classe.id})}">Inscrire un élève dans cette classe</a>
+		</p>
+		<table class="tableau" th:unless="${#lists.isEmpty(eleves)}">
+			<thead><tr><th>#</th><th>Matricule</th><th>Nom</th><th>Prénom</th><th>Sexe</th></tr></thead>
+			<tbody>
+			<tr th:each="e, etat : ${eleves}">
+				<td th:text="${etat.count}">1</td>
+				<td th:text="${e.matricule}">2026-0001</td>
+				<td><a th:href="@{/eleves/{id}(id=${e.eleveId})}" th:text="${e.nom}">ABAKAR</a></td>
+				<td th:text="${e.prenom}">Fatimé</td>
+				<td th:text="${e.sexe}">F</td>
+			</tr>
+			</tbody>
+		</table>
+		<p th:if="${#lists.isEmpty(eleves)}">Aucun élève dans cette classe.</p>
+	</section>
+</main>
+</body>
+</html>
