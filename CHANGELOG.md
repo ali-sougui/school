@@ -6,6 +6,8 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/).
 ## [Non publié]
 
 ### Ajouté
+- **US6 Reçu** : reçu imprimable après chaque encaissement, montant en chiffres et en lettres,
+  reste à payer, « DUPLICATA » à la réimpression, tampon « ANNULÉ » pour un paiement annulé.
 - **US5 Paiements** : encaissement depuis la fiche élève (espèces, Airtel Money / Moov Money, virement),
   numéro de reçu automatique, annulation avec motif, total dû / payé / reste à payer par année.
   Paiements et annulations impossibles à modifier ou supprimer, même en base.

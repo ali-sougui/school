@@ -44,6 +44,8 @@ class PaiementController {
 			Paiement paiement = service.enregistrer(etablissementId, inscriptionId, saisie, utilisateur.getId());
 			redirection.addFlashAttribute("succes", "Paiement de " + Fcfa.formatNombre(paiement.getMontant())
 					+ " FCFA enregistré — reçu n° " + Recus.numero(paiement.getNumeroRecu()) + ".");
+			// US6 : on arrive directement sur le reçu à imprimer (original).
+			return "redirect:/paiements/" + paiement.getId() + "/recu?nouveau";
 		}
 		catch (RegleMetierException e) {
 			redirection.addFlashAttribute("erreur", e.getMessage());

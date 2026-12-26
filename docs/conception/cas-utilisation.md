@@ -88,7 +88,7 @@ L'administrateur saisit son identifiant et son mot de passe et arrive sur l'accu
 
 ### US6 — Reçu
 - CA6.1 Chaque paiement reçoit, à l'enregistrement, un numéro de reçu unique dans l'établissement, qui se suit sans trou et n'est jamais réutilisé (R17, D5).
-- CA6.2 Le reçu imprimable montre : établissement, numéro, date, élève (nom, matricule, classe), montant en chiffres, mode et référence, solde restant après ce paiement, nom de l'agent.
+- CA6.2 Le reçu imprimable montre : établissement, numéro, date, élève (nom, matricule, classe), montant en chiffres **et en lettres**, mode et référence, reste à payer à la date d'impression, nom de l'agent.
 - CA6.3 Le reçu d'un paiement annulé reste consultable et porte la mention « ANNULÉ » (R18).
 - CA6.4 Une réimpression porte la mention « DUPLICATA ».
 

@@ -24,7 +24,7 @@ sequenceDiagram
         P->>DB: INSERT paiement (numero_recu = nouveau numéro)
         Note over P,DB: fin de transaction (commit)
         P-->>C: paiement enregistré
-        C-->>A: redirection vers le reçu imprimable
+        C-->>A: redirection vers /paiements/{id}/recu?nouveau (original à imprimer)
     end
 ```
 

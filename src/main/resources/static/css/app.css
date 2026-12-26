@@ -144,3 +144,44 @@ input[type="search"] { max-width: 28rem; }
 details summary { cursor: pointer; color: var(--couleur-principale); font-weight: 600; margin-top: .5rem; }
 .bouton-danger { background: var(--couleur-erreur); }
 .actions-ligne { white-space: nowrap; }
+
+/* --- Reçu (US6) --- */
+.recu {
+	position: relative;
+	max-width: 42rem;
+	margin: 1.5rem 0;
+	padding: 1.5rem 2rem;
+	background: #fff;
+	border: 2px solid #1d1d1f;
+	overflow: hidden;
+}
+.recu-entete { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid #1d1d1f; }
+.recu-ecole { font-size: 1.2rem; }
+.recu-numero { text-align: right; }
+.recu-details { display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1.2rem; margin: 1.2rem 0; }
+.recu-details dt { font-weight: 600; }
+.recu-details dd { margin: 0; }
+.recu-montant { font-size: 1.3rem; }
+.recu-pied { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 2rem; font-size: .9rem; }
+.signature { width: 14rem; padding-top: 3rem; text-align: center; border-bottom: 1px dotted #1d1d1f; }
+.recu-annulation { color: var(--couleur-erreur); font-weight: 600; }
+.tampon {
+	position: absolute;
+	top: 40%;
+	left: 50%;
+	transform: translate(-50%, -50%) rotate(-18deg);
+	padding: .3rem 1.5rem;
+	font-size: 3.5rem;
+	font-weight: 800;
+	color: rgba(179, 38, 30, .35);
+	border: 6px solid rgba(179, 38, 30, .35);
+	pointer-events: none;
+}
+.mention-duplicata { position: absolute; top: .4rem; right: .8rem; font-weight: 700; letter-spacing: .2rem; color: #5b6670; }
+
+@media print {
+	.entete, .ne-pas-imprimer { display: none !important; }
+	body { background: #fff; }
+	.contenu { padding: 0; }
+	.recu { margin: 0 auto; border-width: 1px; }
+}
